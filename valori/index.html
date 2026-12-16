@@ -1,0 +1,4430 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Explorează, alege și așază pe trepte de prioritate valorile care contează pentru tine.">
+<meta name="theme-color" content="#F6F3EC">
+<title>Harta valorilor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C5B47'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23FCFBF8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --bg-recessed: #ECE7DC;
+    --surface: #FCFBF8;
+    --surface-hover: #F9F6F0;
+    --ink: #1E2320;
+    --ink-muted: #4D5550;
+    --accent: #2C5B47;
+    --accent-hover: #224737;
+    --accent-soft: #E3EDE8;
+    --accent-border: #91B3A3;
+    --core1-bg: #F7F0E4;
+    --core1-border: #D9C3A5;
+    --core1-accent: #7A4624;
+    --core1-badge: #EFE2CE;
+    --core2-bg: #EAF1ED;
+    --core2-border: #BDCEC4;
+    --core2-badge: #DAE7DF;
+    --border: #DCD6C8;
+    --border-strong: #C2BBAE;
+    --danger: #9B382B;
+    --danger-soft: #F8EAE7;
+    --danger-border: #DFB5AE;
+    --shadow-soft: 0 4px 14px rgba(30, 35, 32, 0.05);
+    --shadow-dock: 0 -6px 20px rgba(30, 35, 32, 0.06);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: #CDE0D6;
+    color: var(--ink);
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    caret-color: var(--accent);
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    max-width: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button, input, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+
+  input[type="text"],
+  input[type="search"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    min-height: 46px;
+    padding: 10px 14px;
+    width: 100%;
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  input[type="text"]::placeholder,
+  input[type="search"]::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  input[type="text"]:focus,
+  input[type="search"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 91, 71, 0.14);
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Shell & Header */
+  .page-shell {
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 16px 16px 32px;
+  }
+
+  #app-main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .storage-alert {
+    background: var(--danger-soft);
+    border: 1.5px solid var(--danger-border);
+    color: var(--danger);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  @media (min-width: 768px) {
+    .page-shell {
+      padding: 28px 32px 48px;
+    }
+  }
+
+  .site-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .site-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+  }
+
+  .brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--bg-recessed);
+    padding: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  @media (min-width: 768px) {
+    .stepper {
+      display: inline-flex;
+      gap: 6px;
+    }
+  }
+
+  .step-tab {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 768px) {
+    .step-tab {
+      padding: 8px 16px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .step-tab:hover:not(:disabled):not(.is-active) {
+    color: var(--ink);
+    background: rgba(252, 251, 248, 0.55);
+  }
+
+  .step-tab.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(30, 35, 32, 0.08);
+  }
+
+  .step-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Typography */
+  .step-intro {
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 1.625rem;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Buttons */
+  .btn {
+    min-height: 46px;
+    min-width: 46px;
+    max-width: 100%;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .btn > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--surface);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--bg-recessed);
+    border-color: var(--ink-muted);
+  }
+
+  .btn-subtle {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-subtle:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  .btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #F2DCD7;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Step 1 Controls */
+  .deck-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .deck-toolbar {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .search-wrap {
+      width: auto;
+      flex: 1 1 280px;
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    pointer-events: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-wrap input {
+    padding-left: 42px;
+    padding-right: 14px;
+  }
+
+  .search-wrap.has-clear input {
+    padding-right: 46px;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+  }
+
+  .search-clear:hover {
+    color: var(--ink);
+    background: var(--bg-recessed);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .filter-group {
+    display: inline-flex;
+    background: var(--bg-recessed);
+    padding: 3px;
+    border-radius: var(--radius-md);
+    gap: 4px;
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .filter-pill.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(30, 35, 32, 0.08);
+  }
+
+  /* Custom Value Form */
+  .custom-panel {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .custom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .custom-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .form-error {
+    margin: 10px 0 0;
+    font-size: 0.875rem;
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .custom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Value Cards Grid */
+  .values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .values-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .values-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .val-tile {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 74px;
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  .val-tile:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+  }
+
+  .val-tile.is-selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .val-check {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: transparent;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  .val-tile.is-selected .val-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .val-body {
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .val-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .val-title {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--ink);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .val-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .mini-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(30, 35, 32, 0.07);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .val-tile.is-selected .mini-tag.tier-tag {
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  .val-desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.42;
+    color: var(--ink-muted);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .val-tile.is-selected .val-desc {
+    color: #2B3932;
+  }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    text-align: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .empty-state p {
+    margin: 0 0 14px;
+    color: var(--ink-muted);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Sticky Bottom Bar */
+  .bottom-dock-spacer {
+    height: 18px;
+  }
+
+  .bottom-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin: 24px -16px -32px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-dock);
+  }
+
+  @media (min-width: 768px) {
+    .bottom-dock {
+      margin: 28px 0 0;
+      padding: 14px 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      bottom: 16px;
+    }
+  }
+
+  .dock-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .dock-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .dock-status {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dock-primary-text {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .dock-sub-text {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .dock-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .dock-buttons {
+      width: auto;
+    }
+  }
+
+  .dock-buttons .btn-grow {
+    flex: 1 1 auto;
+  }
+
+  /* Step 2: Unallocated & Tiers */
+  .unallocated-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 18px 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .unallocated-box {
+      padding: 22px 24px;
+    }
+  }
+
+  .section-head-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 680px) {
+    .section-head-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .count-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background: var(--bg-recessed);
+    color: var(--ink);
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unalloc-list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .unalloc-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .unalloc-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+
+  @media (min-width: 768px) {
+    .unalloc-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  }
+
+  .unalloc-info {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .unalloc-info {
+      width: auto;
+      flex: 1 1 0%;
+    }
+  }
+
+  .tier-btn-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .tier-digits {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tier-digit-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
+
+  .tier-digit-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tier-digit-btn.is-current {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .remove-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .remove-icon-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger-border);
+    background: var(--danger-soft);
+  }
+
+  .all-placed-banner {
+    background: var(--core2-bg);
+    border: 1px solid var(--core2-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  /* 5 Tiers Stack */
+  .tiers-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tier-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .tier-section {
+      padding: 20px 24px;
+    }
+  }
+
+  .tier-section.tier-1 {
+    background: var(--core1-bg);
+    border-color: var(--core1-border);
+  }
+
+  .tier-section.tier-2 {
+    background: var(--core2-bg);
+    border-color: var(--core2-border);
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .tier-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tier-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tier-1 .tier-name {
+    color: #563017;
+  }
+
+  .tier-2 .tier-name {
+    color: #1F4535;
+  }
+
+  .tier-subtitle {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .tier-empty {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    padding: 6px 0 2px;
+  }
+
+  .placed-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .placed-item-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .placed-item-wrap.is-open {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .placed-chip {
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .placed-chip > span:first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .tier-1 .placed-chip {
+    border-color: #CEB493;
+  }
+
+  .tier-2 .placed-chip {
+    border-color: #A8C0B3;
+  }
+
+  .placed-chip:hover {
+    border-color: var(--accent);
+  }
+
+  .placed-item-wrap.is-open .placed-chip {
+    width: 100%;
+    border: 0;
+    padding: 4px 2px 10px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chip-hint {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .placed-tray {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .placed-tray-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .placed-tray-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .placed-tray-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Step 3: Editorial Map View */
+  .readonly-banner {
+    background: var(--surface);
+    border: 1.5px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .readonly-banner p {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  .readonly-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .map-summary-meta {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .core-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 18px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .map-tier1-list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .map-tier1-item {
+    padding: 14px 0;
+    border-top: 1px solid var(--core1-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .map-tier1-item:first-child {
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .map-tier1-item:last-child {
+    padding-bottom: 2px;
+  }
+
+  .map-tier1-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .map-val-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .map-val-desc {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .note-field-wrap {
+    width: 100%;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tier1-note-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid #D5C2A8;
+    border-radius: var(--radius-sm);
+    resize: none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  .tier1-note-input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .tier1-note-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 91, 71, 0.14);
+  }
+
+  .readonly-note {
+    margin: 2px 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    font-style: italic;
+    width: 100%;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  @media (min-width: 820px) {
+    .map-tier1-item {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+    }
+    .map-tier1-head {
+      width: auto;
+      flex: 1 1 42%;
+    }
+    .note-field-wrap,
+    .readonly-note {
+      width: auto;
+      flex: 1 1 58%;
+    }
+  }
+
+  .map-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .map-pill {
+    display: inline-block;
+    max-width: 100%;
+    min-width: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .tier-2 .map-pill {
+    border-color: #9EB9AB;
+  }
+
+  .support-tiers-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 960px) {
+    .support-tiers-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+  }
+
+  /* Save & Share Panel */
+  .share-panel {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    box-shadow: var(--shadow-soft);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .share-panel {
+      padding: 24px;
+    }
+  }
+
+  .share-panel h2 {
+    margin-bottom: 6px;
+  }
+
+  .share-sub {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .share-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  @media (min-width: 680px) {
+    .share-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .share-grid .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: flex-start;
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  .status-toast {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .status-toast.is-error {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+
+  .step3-footer-nav {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .footer-back-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reset-confirm-bar {
+    margin-top: 14px;
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .reset-confirm-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .reset-confirm-bar p {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--danger);
+  }
+
+  .reset-confirm-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media print {
+    body, html {
+      background: #fff;
+    }
+    .site-header, .share-panel, .step3-footer-nav, .readonly-banner, .bottom-dock {
+      display: none !important;
+    }
+    .page-shell {
+      max-width: 100%;
+      padding: 0;
+    }
+    .tier1-note-input:placeholder-shown {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="site-header" id="site-header">
+    <div class="brand-title">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 10.5l3.5 3.5 7.5-8"/>
+        </svg>
+      </span>
+      <span>Harta valorilor</span>
+    </div>
+    <nav class="stepper" id="stepper-nav" aria-label="Pașii aplicației"></nav>
+  </header>
+
+  <div id="storage-alert-region"></div>
+  <main id="app-main"></main>
+</div>
+
+<script>
+"use strict";
+
+(function () {
+  var LS_KEY = "harta-valorilor-v1";
+  var GRANULAR_PREFIX = "hv_k:";
+  var HASH_PREFIX = "#harta=";
+  var STORAGE_LOCK_NAME = "harta-valorilor-storage-lock";
+  var SYNC_CHANNEL_NAME = "harta-valorilor-sync";
+
+  /* Pachetul de 42 de valori, în ordine alfabetică neutră */
+  var PREDEFINED_VALUES = [
+    { id: "p0", title: "Acceptare", desc: "să primești realitatea fără luptă inutilă" },
+    { id: "p1", title: "Asertivitate", desc: "să spui calm și deschis ce simți" },
+    { id: "p2", title: "Autenticitate", desc: "să trăiești așa cum simți cu adevărat" },
+    { id: "p3", title: "Autonomie", desc: "spațiu propriu și decizii luate liber" },
+    { id: "p4", title: "Aventură", desc: "explorare, natură, locuri și experiențe noi" },
+    { id: "p5", title: "Bunătate", desc: "blândețe și bunăvoință față de oameni" },
+    { id: "p6", title: "Compasiune", desc: "înțelegere caldă când celălalt trece prin greu" },
+    { id: "p7", title: "Conectare", desc: "sentimentul viu că ești aproape și aparții" },
+    { id: "p8", title: "Contribuție", desc: "să lași ceva bun și util în urmă" },
+    { id: "p9", title: "Cooperare", desc: "să construiești în echipă, umăr la umăr" },
+    { id: "p10", title: "Creativitate", desc: "idei noi, imaginație și expresie personală" },
+    { id: "p11", title: "Curaj", desc: "să faci ce contează chiar când e greu" },
+    { id: "p12", title: "Curiozitate", desc: "bucuria de a descoperi și înțelege" },
+    { id: "p13", title: "Distracție", desc: "voie bună, relaxare, ieșiri și bucurie" },
+    { id: "p14", title: "Dreptate", desc: "corectitudine, echitate și respect pentru adevăr" },
+    { id: "p15", title: "Echilibru", desc: "măsură sănătoasă între casă, muncă și tine" },
+    { id: "p16", title: "Familie", desc: "copiii, căminul și viața construită împreună" },
+    { id: "p17", title: "Flexibilitate", desc: "adaptare firească atunci când planurile se schimbă" },
+    { id: "p18", title: "Generozitate", desc: "bucuria de a dărui timp, grijă sau sprijin" },
+    { id: "p19", title: "Grijă de sine", desc: "odihnă, limite sănătoase și timp pentru tine" },
+    { id: "p20", title: "Grijă față de ceilalți", desc: "atenție, protecție și sprijin practic" },
+    { id: "p21", title: "Iertare", desc: "puterea de a elibera resentimentele vechi" },
+    { id: "p22", title: "Intimitate emoțională", desc: "apropiere caldă, afecțiune și discuții de suflet" },
+    { id: "p23", title: "Iubire", desc: "afecțiune, dorință și gesturi care arată prețuire" },
+    { id: "p24", title: "Încredere", desc: "liniștea că te poți baza pe celălalt" },
+    { id: "p25", title: "Libertate", desc: "să alegi în ritmul și în felul tău" },
+    { id: "p26", title: "Liniște", desc: "pace interioară și un climat fără tensiune" },
+    { id: "p27", title: "Onestitate", desc: "sinceritate și transparență, fără ocolișuri" },
+    { id: "p28", title: "Ordine", desc: "claritate, structură și lucruri bine așezate" },
+    { id: "p29", title: "Perseverență", desc: "răbdare și consecvență pe drum lung" },
+    { id: "p30", title: "Prezență", desc: "atenție vie la clipa de acum" },
+    { id: "p31", title: "Progres", desc: "evoluție profesională, financiară și personală" },
+    { id: "p32", title: "Recunoștință", desc: "să observi și să prețuiești ce e bun" },
+    { id: "p33", title: "Respect", desc: "considerație reciprocă pentru limite și păreri" },
+    { id: "p34", title: "Responsabilitate", desc: "să duci cu grijă la capăt ce îți asumi" },
+    { id: "p35", title: "Sănătate", desc: "vitalitate și grijă pentru corp și minte" },
+    { id: "p36", title: "Sexualitate", desc: "pasiune, apropiere fizică și a te simți dorit(ă)" },
+    { id: "p37", title: "Siguranță", desc: "stabilitate financiară, fizică și predictibilitate" },
+    { id: "p38", title: "Skill-uri", desc: "pricepere, învățare și măiestrie în ce faci" },
+    { id: "p39", title: "Socializare", desc: "prieteni, comunitate și timp cu oameni dragi" },
+    { id: "p40", title: "Sport și mișcare", desc: "energie, corp activ și timp în mișcare" },
+    { id: "p41", title: "Umor", desc: "zâmbet, joacă și lejeritate în zilele pline" }
+  ];
+
+  var TIERS_META = [
+    { tier: 1, title: "Treapta 1 · Esențiale", exportTitle: "Treapta 1 — Esențiale", subtitle: "fără de care nu aș fi eu · miezul" },
+    { tier: 2, title: "Treapta 2 · Foarte importante", exportTitle: "Treapta 2 — Foarte importante", subtitle: "împreună cu treapta 1 formează nucleul de bază" },
+    { tier: 3, title: "Treapta 3 · Importante", exportTitle: "Treapta 3 — Importante", subtitle: "îmi dau energie și echilibru" },
+    { tier: 4, title: "Treapta 4 · Contează pentru mine", exportTitle: "Treapta 4 — Contează pentru mine", subtitle: "" },
+    { tier: 5, title: "Treapta 5 · De susținere", exportTitle: "Treapta 5 — De susținere", subtitle: "completează tabloul" }
+  ];
+
+  var roCollator = new Intl.Collator("ro", { sensitivity: "base" });
+
+  function randomHex10() {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID().replace(/-/g, "").slice(0, 10).toLowerCase();
+    }
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+      var arr = new Uint8Array(5);
+      crypto.getRandomValues(arr);
+      var hex = "";
+      for (var b = 0; b < arr.length; b++) {
+        hex += (arr[b] < 16 ? "0" : "") + arr[b].toString(16);
+      }
+      return hex;
+    }
+    var fallback = "";
+    for (var k = 0; k < 10; k++) {
+      fallback += Math.floor(Math.random() * 16).toString(16);
+    }
+    return fallback;
+  }
+
+  function generateCustomId(usedMap) {
+    for (var attempt = 0; attempt < 16; attempt++) {
+      var candidate = "c_" + randomHex10();
+      if (!usedMap || !usedMap[candidate]) {
+        return candidate;
+      }
+    }
+    return "c_" + randomHex10();
+  }
+
+  function hashStringFNV1a(str) {
+    var h = 0x811c9dc5;
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return "lin_" + (h >>> 0).toString(36);
+  }
+
+  function createEmptyCore() {
+    return {
+      step: 1,
+      selected: {},
+      tiers: {},
+      notes: {},
+      custom: []
+    };
+  }
+
+  function sortObjectKeys(obj) {
+    var out = {};
+    if (!obj || typeof obj !== "object") return out;
+    Object.keys(obj).sort().forEach(function (k) {
+      out[k] = obj[k];
+    });
+    return out;
+  }
+
+  function extractCoreSnapshot(st) {
+    var customCopy = Array.isArray(st.custom)
+      ? st.custom.map(function (c) {
+          return { id: c.id, title: c.title, desc: c.desc || "", custom: true };
+        })
+      : [];
+    return {
+      step: st.step || 1,
+      selected: sortObjectKeys(st.selected),
+      tiers: sortObjectKeys(st.tiers),
+      notes: sortObjectKeys(st.notes),
+      custom: customCopy
+    };
+  }
+
+  function canonicalizeState(st, epoch, baseCore) {
+    var cleanCore = extractCoreSnapshot(st);
+    var cleanBase = extractCoreSnapshot(baseCore || createEmptyCore());
+    return {
+      step: cleanCore.step,
+      selected: cleanCore.selected,
+      tiers: cleanCore.tiers,
+      notes: cleanCore.notes,
+      custom: cleanCore.custom,
+      _hvEpoch: epoch || "ep_empty",
+      _hvBase: cleanBase
+    };
+  }
+
+  function createEmptyState() {
+    return canonicalizeState(createEmptyCore(), "ep_empty", createEmptyCore());
+  }
+
+  /* Stare personală (legată de localStorage) vs stare temporară partajată (#harta=...) */
+  var personalState = createEmptyState();
+  var unpersistedMutations = [];
+  var unpersistedFullReplacement = null;
+  var lastRenderedStateJson = "";
+  var sharedState = null;
+  var sharedDecodeError = false;
+  var localOpCounter = 0;
+  var localMutationSeq = 0;
+
+  /* Coordonare cross-tab lock-free prin chei granulare hv_k:* + Web Locks opțional + BroadcastChannel opțional */
+  var pendingNoteWrites = {};
+  var activePointerDownUntil = 0;
+  var activeInputFocusGuardUntil = 0;
+  var deferredSyncRender = false;
+  var crossTabStepTimer = null;
+  var postWriteConvergeTimer = null;
+  var resetGeneration = 0;
+  var tabInstanceId = generateCustomId(null);
+  var pageUnloading = false;
+  var pageLockAbort = typeof AbortController === "function" ? new AbortController() : null;
+  var syncChannel = null;
+  try {
+    if (typeof BroadcastChannel === "function") {
+      syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+    }
+  } catch (err) {
+    syncChannel = null;
+  }
+
+  /* Stare UI efemeră */
+  var ui = {
+    searchQuery: "",
+    filterMode: "all",
+    customFormOpen: false,
+    customFormError: "",
+    customDraftTitle: "",
+    customDraftDesc: "",
+    expandedPlacedId: null,
+    confirmResetOpen: false,
+    shareFeedback: "",
+    shareFeedbackError: false,
+    storageError: false
+  };
+
+  /* SVG Icons (1.8px consistent stroke) */
+  var ICONS = {
+    search: '<svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="M13.5 13.5L17 17"/></svg>',
+    close: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>',
+    plus: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>',
+    check: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-7"/></svg>',
+    arrowRight: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5L15.5 10 11 14.5"/></svg>',
+    arrowLeft: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10h-11M9 5.5L4.5 10 9 14.5"/></svg>',
+    chevronDown: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>',
+    share: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6.5L10 3.5 7 6.5M10 3.5v9"/><path d="M4.5 11.5v4a1 1 0 001 1h9a1 1 0 001-1v-4"/></svg>',
+    copy: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M4.5 13H4a1.5 1.5 0 01-1.5-1.5V4A1.5 1.5 0 014 2.5h7.5A1.5 1.5 0 0113 4v.5"/></svg>',
+    image: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="2"/><circle cx="7.2" cy="7.8" r="1.3"/><path d="M17 13l-3.8-3.6a1 1 0 00-1.4 0L5.5 16.5"/></svg>',
+    link: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 005 0l2.5-2.5a3.5 3.5 0 00-5-5L9.7 5.3"/><path d="M11.5 8.5a3.5 3.5 0 00-5 0L4 11a3.5 3.5 0 005 5l1.3-1.3"/></svg>',
+    edit: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.8 3.7a1.8 1.8 0 012.5 2.5L7 15.5l-3.5.8.8-3.5 9.5-9.1z"/></svg>',
+    reset: '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5v4h4"/><path d="M5 9a6 6 0 111.5 5.2"/></svg>'
+  };
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function foldDiacritics(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  /* Persistență localStorage serializată cross-tab prin Web Locks API + operații atomice pe deltă */
+  function renderStorageAlertHtml() {
+    if (!ui.storageError || isSharedReadonlyMode()) return "";
+    return (
+      '<div class="storage-alert" role="alert" id="storage-error-banner">' +
+        "<strong>Salvarea automată în acest browser a eșuat</strong> (spațiul local este plin sau stocarea este restricționată). " +
+        "Modificările rămân active doar cât timp fila rămâne deschisă — folosește „Copiază ca text”, „Copiază linkul hărții mele” sau „Salvează ca imagine (PNG)” înainte de a închide pagina." +
+      "</div>"
+    );
+  }
+
+  function syncStorageAlertDom() {
+    var region = document.getElementById("storage-alert-region");
+    if (region) {
+      region.innerHTML = renderStorageAlertHtml();
+    }
+  }
+
+  function clampValidStep(st, preferredStep) {
+    var selCount = Object.keys(st.selected).length;
+    var allocCount = Object.keys(st.tiers).length;
+    var step = Number(preferredStep);
+    if (step === 3 && selCount > 0 && allocCount === selCount) {
+      return 3;
+    }
+    if ((step === 2 || step === 3) && selCount > 0) {
+      return 2;
+    }
+    return 1;
+  }
+
+  function readRawStorageKey(k) {
+    try {
+      return { ok: true, raw: localStorage.getItem(k) };
+    } catch (err) {
+      return { ok: false, raw: null };
+    }
+  }
+
+  function readRawStorage() {
+    return readRawStorageKey(LS_KEY);
+  }
+
+  function listGranularKeys() {
+    var keys = [];
+    try {
+      var len = localStorage.length;
+      for (var i = 0; i < len; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(GRANULAR_PREFIX) === 0) {
+          keys.push(k);
+        }
+      }
+    } catch (err) {
+      return [];
+    }
+    keys.sort();
+    return keys;
+  }
+
+  function compareGranularRecs(a, b) {
+    var ta = Number(a && a.t) || 0;
+    var tb = Number(b && b.t) || 0;
+    if (ta !== tb) return ta - tb;
+    return String((a && a.o) || "").localeCompare(String((b && b.o) || ""));
+  }
+
+  function makeOpToken() {
+    localOpCounter++;
+    return tabInstanceId + "_" + (1000000 + localOpCounter);
+  }
+
+  function inspectPersistedMeta() {
+    var mainRes = readRawStorageKey(LS_KEY);
+    if (!mainRes.ok) {
+      return { ok: false, hasMain: false, rawMain: null, hasHvEpoch: false, epoch: "ep_empty", baseCore: createEmptyCore() };
+    }
+    var rawMain = mainRes.raw;
+    if (!rawMain) {
+      return { ok: true, hasMain: false, rawMain: null, hasHvEpoch: false, epoch: "ep_empty", baseCore: createEmptyCore() };
+    }
+    try {
+      var parsed = JSON.parse(rawMain);
+      if (parsed && typeof parsed === "object") {
+        if (typeof parsed._hvEpoch === "string" && parsed._hvEpoch && parsed._hvBase && typeof parsed._hvBase === "object") {
+          return {
+            ok: true,
+            hasMain: true,
+            rawMain: rawMain,
+            hasHvEpoch: true,
+            epoch: parsed._hvEpoch,
+            baseCore: extractCoreSnapshot(sanitizeLoadedState(parsed._hvBase))
+          };
+        }
+        return {
+          ok: true,
+          hasMain: true,
+          rawMain: rawMain,
+          hasHvEpoch: false,
+          epoch: "ep_seed_" + hashStringFNV1a(rawMain),
+          baseCore: extractCoreSnapshot(sanitizeLoadedState(parsed))
+        };
+      }
+    } catch (err) {}
+    return { ok: true, hasMain: false, rawMain: null, hasHvEpoch: false, epoch: "ep_empty", baseCore: createEmptyCore() };
+  }
+
+  /* Reconstrucție deterministă 100% din localStorage: baza monolitică + toate cheile granulare hv_k:* */
+  function readPersistedState(ignoredKeysMap) {
+    var meta = inspectPersistedMeta();
+    if (!meta.ok) {
+      return createEmptyState();
+    }
+    var epoch = meta.epoch;
+    var baseCore = meta.baseCore;
+    var gKeys = listGranularKeys();
+
+    if (!meta.hasMain && gKeys.length === 0) {
+      return createEmptyState();
+    }
+
+    var customRecs = [];
+    var selRecs = [];
+    var tierRecs = [];
+    var btierRecs = [];
+    var noteRecs = [];
+    var stepRec = null;
+
+    for (var i = 0; i < gKeys.length; i++) {
+      var gk = gKeys[i];
+      if (ignoredKeysMap && ignoredKeysMap[gk]) continue;
+      var gRes = readRawStorageKey(gk);
+      if (!gRes.ok || !gRes.raw) continue;
+      var rec;
+      try {
+        rec = JSON.parse(gRes.raw);
+      } catch (err) {
+        continue;
+      }
+      if (!rec || typeof rec !== "object" || rec.e !== epoch) continue;
+
+      if (gk.indexOf("hv_k:custom:") === 0) {
+        customRecs.push(rec);
+      } else if (gk.indexOf("hv_k:sel:") === 0) {
+        rec._id = gk.slice("hv_k:sel:".length);
+        selRecs.push(rec);
+      } else if (gk.indexOf("hv_k:tier:") === 0) {
+        rec._id = gk.slice("hv_k:tier:".length);
+        tierRecs.push(rec);
+      } else if (gk.indexOf("hv_k:btier:") === 0) {
+        rec._id = gk.slice("hv_k:btier:".length);
+        btierRecs.push(rec);
+      } else if (gk.indexOf("hv_k:note:") === 0) {
+        rec._id = gk.slice("hv_k:note:".length);
+        noteRecs.push(rec);
+      } else if (gk === "hv_k:step") {
+        if (!stepRec || compareGranularRecs(stepRec, rec) <= 0) {
+          stepRec = rec;
+        }
+      }
+    }
+
+    var st = sanitizeLoadedState(baseCore);
+    var aliasMap = {};
+
+    customRecs.sort(compareGranularRecs);
+    for (var c = 0; c < customRecs.length; c++) {
+      var crec = customRecs[c];
+      var cTitle = String(crec.title || "").trim().slice(0, 60);
+      if (!cTitle) continue;
+      var cDesc = String(crec.desc || "").trim().slice(0, 90);
+      var folded = foldDiacritics(cTitle);
+      var existing = getAllDeckValues(st).find(function (v) {
+        return foldDiacritics(v.title) === folded;
+      });
+      if (existing) {
+        aliasMap[crec.id] = existing.id;
+      } else if (typeof crec.id === "string" && /^c(?:\d+|_[a-z0-9_-]{3,36})$/i.test(crec.id) && !getValueMap(st)[crec.id]) {
+        st.custom.push({
+          id: crec.id,
+          title: cTitle,
+          desc: cDesc,
+          custom: true
+        });
+      }
+    }
+
+    var validMap = getValueMap(st);
+
+    selRecs.sort(compareGranularRecs);
+    for (var sIdx = 0; sIdx < selRecs.length; sIdx++) {
+      var srec = selRecs[sIdx];
+      var sid = aliasMap[srec._id] || srec._id;
+      if (!validMap[sid]) continue;
+      if (Number(srec.v) === 1) {
+        st.selected[sid] = true;
+      } else {
+        delete st.selected[sid];
+        delete st.tiers[sid];
+        delete st.notes[sid];
+      }
+    }
+
+    var latestExplicitTier = {};
+    tierRecs.sort(compareGranularRecs);
+    for (var tIdx = 0; tIdx < tierRecs.length; tIdx++) {
+      var trec = tierRecs[tIdx];
+      var tid = aliasMap[trec._id] || trec._id;
+      if (!validMap[tid]) continue;
+      if (!latestExplicitTier[tid] || compareGranularRecs(latestExplicitTier[tid], trec) <= 0) {
+        latestExplicitTier[tid] = trec;
+      }
+    }
+
+    var latestBulkTier = {};
+    btierRecs.sort(compareGranularRecs);
+    for (var bIdx = 0; bIdx < btierRecs.length; bIdx++) {
+      var brec = btierRecs[bIdx];
+      var bid = aliasMap[brec._id] || brec._id;
+      if (!validMap[bid]) continue;
+      if (!latestBulkTier[bid] || compareGranularRecs(latestBulkTier[bid], brec) <= 0) {
+        latestBulkTier[bid] = brec;
+      }
+    }
+
+    Object.keys(validMap).forEach(function (vid) {
+      if (!st.selected[vid]) {
+        delete st.tiers[vid];
+        return;
+      }
+      var expRec = latestExplicitTier[vid];
+      var blkRec = latestBulkTier[vid];
+      if (expRec && blkRec) {
+        var expVal = Number(expRec.v);
+        var blkVal = Number(blkRec.v);
+        /* O alocare explicită 1..5 are prioritate față de un bulk simultan „restul pe 5”, dar un bulk ulterior după o dezasignare (0) se aplică */
+        if (expVal >= 1 && expVal <= 5 && ((Number(blkRec.t) || 0) - (Number(expRec.t) || 0) <= 1500 || compareGranularRecs(blkRec, expRec) <= 0)) {
+          st.tiers[vid] = expVal;
+        } else if (compareGranularRecs(expRec, blkRec) < 0 && blkVal >= 1 && blkVal <= 5) {
+          st.tiers[vid] = blkVal;
+        } else if (expVal >= 1 && expVal <= 5) {
+          st.tiers[vid] = expVal;
+        } else {
+          delete st.tiers[vid];
+        }
+      } else if (expRec) {
+        var ev = Number(expRec.v);
+        if (ev >= 1 && ev <= 5) {
+          st.tiers[vid] = ev;
+        } else {
+          delete st.tiers[vid];
+        }
+      } else if (blkRec && !st.tiers[vid]) {
+        var bv = Number(blkRec.v);
+        if (bv >= 1 && bv <= 5) {
+          st.tiers[vid] = bv;
+        }
+      }
+      if (st.tiers[vid] !== 1) {
+        delete st.notes[vid];
+      }
+    });
+
+    noteRecs.sort(compareGranularRecs);
+    for (var nIdx = 0; nIdx < noteRecs.length; nIdx++) {
+      var nrec = noteRecs[nIdx];
+      var nid = aliasMap[nrec._id] || nrec._id;
+      if (!st.selected[nid] || st.tiers[nid] !== 1) continue;
+      var cleanNote = String(nrec.v == null ? "" : nrec.v).slice(0, 140);
+      if (cleanNote.trim()) {
+        st.notes[nid] = cleanNote;
+      } else {
+        delete st.notes[nid];
+      }
+    }
+
+    Object.keys(st.notes).forEach(function (nid) {
+      if (!st.selected[nid] || st.tiers[nid] !== 1) {
+        delete st.notes[nid];
+      }
+    });
+
+    var desiredStep = stepRec ? Number(stepRec.v) : baseCore.step;
+    st.step = clampValidStep(st, desiredStep);
+
+    return canonicalizeState(st, epoch, baseCore);
+  }
+
+  function applySingleMutationInMemory(st, mut) {
+    if (!mut || typeof mut !== "object") return;
+    var vm = getValueMap(st);
+    if (mut.type === "select") {
+      if (vm[mut.id]) {
+        st.selected[mut.id] = true;
+      }
+      st.step = clampValidStep(st, st.step);
+    } else if (mut.type === "deselect") {
+      delete st.selected[mut.id];
+      delete st.tiers[mut.id];
+      delete st.notes[mut.id];
+      st.step = clampValidStep(st, st.step);
+    } else if (mut.type === "tier") {
+      if (vm[mut.id] && st.selected[mut.id] && mut.tier >= 1 && mut.tier <= 5) {
+        st.tiers[mut.id] = mut.tier;
+        if (mut.tier !== 1) {
+          delete st.notes[mut.id];
+        }
+      }
+      st.step = clampValidStep(st, st.step);
+    } else if (mut.type === "batch5") {
+      getAllDeckValues(st).forEach(function (v) {
+        if (st.selected[v.id] && !st.tiers[v.id]) {
+          st.tiers[v.id] = 5;
+        }
+      });
+      st.step = clampValidStep(st, mut.step3 ? 3 : st.step);
+    } else if (mut.type === "note") {
+      if (vm[mut.id] && st.selected[mut.id] && st.tiers[mut.id] === 1) {
+        var clean = String(mut.text == null ? "" : mut.text).slice(0, 140);
+        if (clean.trim()) {
+          st.notes[mut.id] = clean;
+        } else {
+          delete st.notes[mut.id];
+        }
+      }
+    } else if (mut.type === "custom" && mut.payload) {
+      var foldedNew = foldDiacritics(mut.payload.title);
+      var existing = getAllDeckValues(st).find(function (v) {
+        return foldDiacritics(v.title) === foldedNew;
+      });
+      if (existing) {
+        st.selected[existing.id] = true;
+      } else {
+        var cid = (!vm[mut.payload.id] && /^c_[a-f0-9]{10}$/.test(mut.payload.id))
+          ? mut.payload.id
+          : generateCustomId(vm);
+        st.custom.push({
+          id: cid,
+          title: mut.payload.title.slice(0, 60),
+          desc: (mut.payload.desc || "").slice(0, 90),
+          custom: true
+        });
+        st.selected[cid] = true;
+      }
+      st.step = clampValidStep(st, st.step);
+    } else if (mut.type === "step") {
+      st.step = clampValidStep(st, mut.step);
+    }
+  }
+
+  function replayMutationsOnState(baseSt, mutList) {
+    var epoch = (baseSt && baseSt._hvEpoch) || "ep_empty";
+    var baseCore = (baseSt && baseSt._hvBase) || extractCoreSnapshot(baseSt || createEmptyCore());
+    var working = sanitizeLoadedState(baseSt);
+    for (var i = 0; i < mutList.length; i++) {
+      applySingleMutationInMemory(working, mutList[i]);
+    }
+    return canonicalizeState(working, epoch, baseCore);
+  }
+
+  function appendAndCoalesceMutation(prevList, mut) {
+    var next = prevList.slice();
+    if (mut.type === "note" && next.length > 0) {
+      var last = next[next.length - 1];
+      if (last.type === "note" && last.id === mut.id) {
+        next[next.length - 1] = mut;
+        return next;
+      }
+    }
+    next.push(mut);
+    return next;
+  }
+
+  function reloadPersonalStateFromStorage() {
+    var base = unpersistedFullReplacement
+      ? canonicalizeState(unpersistedFullReplacement, "ep_pending", extractCoreSnapshot(unpersistedFullReplacement))
+      : readPersistedState();
+    if (unpersistedMutations.length > 0) {
+      personalState = replayMutationsOnState(base, unpersistedMutations);
+    } else {
+      personalState = base;
+    }
+    return personalState;
+  }
+
+  function reconcileBootStorage() {
+    if (isSharedReadonlyMode()) return;
+    var meta = inspectPersistedMeta();
+    if (!meta.ok) return;
+    var gKeys = listGranularKeys();
+    /* Dacă cheia monolitică a fost pre-populată extern fără _hvEpoch, curăță eventuale chei granulare rămase dintr-o sesiune/rundă anterioară */
+    if (meta.hasMain && !meta.hasHvEpoch) {
+      if (gKeys.length > 0) {
+        try {
+          for (var i = 0; i < gKeys.length; i++) {
+            localStorage.removeItem(gKeys[i]);
+          }
+        } catch (err) {}
+      }
+      return;
+    }
+    /* Dacă există date persistate și cheia monolitică nu reflectă încă toate cheile granulare hv_k:*, materializează starea convergentă */
+    if (meta.hasMain || gKeys.length > 0) {
+      var converged = readPersistedState();
+      var serialized = JSON.stringify(converged);
+      if (serialized !== meta.rawMain) {
+        try {
+          localStorage.setItem(LS_KEY, serialized);
+        } catch (err) {}
+      }
+    }
+  }
+
+  function broadcastSyncSignal(isReset) {
+    if (!syncChannel || pageUnloading) return;
+    try {
+      syncChannel.postMessage({ type: "sync", sender: tabInstanceId, reset: !!isReset });
+    } catch (err) {}
+  }
+
+  function withOptionalLock(callback) {
+    if (pageUnloading) return Promise.resolve(false);
+    if (typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function") {
+      var p = pageLockAbort
+        ? navigator.locks.request(STORAGE_LOCK_NAME, { signal: pageLockAbort.signal }, function () {
+            if (pageUnloading) return false;
+            return callback();
+          })
+        : navigator.locks.request(STORAGE_LOCK_NAME, function () {
+            if (pageUnloading) return false;
+            return callback();
+          });
+      return p.catch(function () { return false; });
+    }
+    try {
+      return Promise.resolve(pageUnloading ? false : callback());
+    } catch (err) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function syncMainKeyFromGranular() {
+    if (pageUnloading || isSharedReadonlyMode() || ui.storageError || unpersistedMutations.length > 0 || unpersistedFullReplacement !== null) return;
+    var meta = inspectPersistedMeta();
+    if (!meta.ok) return;
+    var gKeys = listGranularKeys();
+    if (!meta.hasMain && gKeys.length === 0) return;
+    if (meta.hasMain && !meta.hasHvEpoch && gKeys.length === 0) return;
+    var converged = readPersistedState();
+    var serialized = JSON.stringify(converged);
+    if (serialized !== meta.rawMain) {
+      try {
+        localStorage.setItem(LS_KEY, serialized);
+      } catch (err) {}
+    }
+    personalState = converged;
+  }
+
+  function schedulePostWriteConverge(expectedResetGen) {
+    if (postWriteConvergeTimer) {
+      clearTimeout(postWriteConvergeTimer);
+    }
+    postWriteConvergeTimer = setTimeout(function () {
+      postWriteConvergeTimer = null;
+      if (pageUnloading || isSharedReadonlyMode() || ui.storageError || unpersistedMutations.length > 0 || unpersistedFullReplacement !== null || resetGeneration !== expectedResetGen) return;
+      withOptionalLock(function () {
+        if (pageUnloading || isSharedReadonlyMode() || ui.storageError || unpersistedMutations.length > 0 || unpersistedFullReplacement !== null || resetGeneration !== expectedResetGen) return false;
+        syncMainKeyFromGranular();
+        if (JSON.stringify(personalState) !== lastRenderedStateJson) {
+          scheduleOrRunDomReconcile();
+        }
+        return true;
+      });
+    }, 28);
+  }
+
+  function buildPlanFromMutationList(baseState, epoch, mutList) {
+    var cur = sanitizeLoadedState(baseState);
+    var setMap = {};
+    var setOrder = [];
+    var removeMap = {};
+    var baseTs = Date.now();
+
+    function putSet(k, v) {
+      if (setMap[k] === undefined) {
+        setOrder.push(k);
+      }
+      setMap[k] = v;
+      delete removeMap[k];
+    }
+    function putRemove(k) {
+      if (setMap[k] !== undefined) {
+        delete setMap[k];
+      }
+      removeMap[k] = true;
+    }
+
+    for (var i = 0; i < mutList.length; i++) {
+      var mut = mutList[i];
+      var ts = baseTs + i;
+      var opTok = makeOpToken();
+      var vm = getValueMap(cur);
+
+      if (mut.type === "select") {
+        if (!vm[mut.id]) continue;
+        putSet("hv_k:sel:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 1 }));
+      } else if (mut.type === "deselect") {
+        putSet("hv_k:sel:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 0 }));
+        putSet("hv_k:tier:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 0 }));
+        putSet("hv_k:note:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: "" }));
+        putRemove("hv_k:btier:" + mut.id);
+      } else if (mut.type === "tier") {
+        if (!vm[mut.id] || !cur.selected[mut.id] || mut.tier < 1 || mut.tier > 5) continue;
+        putSet("hv_k:tier:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: mut.tier }));
+        if (mut.tier !== 1) {
+          putSet("hv_k:note:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: "" }));
+        }
+      } else if (mut.type === "batch5") {
+        getAllDeckValues(cur).forEach(function (v) {
+          if (!cur.selected[v.id] || cur.tiers[v.id]) return;
+          var expKey = "hv_k:tier:" + v.id;
+          var rawExp = setMap[expKey] !== undefined ? setMap[expKey] : (readRawStorageKey(expKey).raw);
+          if (rawExp) {
+            try {
+              var parsedExp = JSON.parse(rawExp);
+              if (parsedExp && parsedExp.e === epoch && Number(parsedExp.v) >= 1 && Number(parsedExp.v) <= 5) {
+                return;
+              }
+            } catch (err) {}
+          }
+          putSet("hv_k:btier:" + v.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 5 }));
+        });
+        if (mut.step3) {
+          putSet("hv_k:step", JSON.stringify({ e: epoch, t: ts, o: opTok, v: 3 }));
+        }
+      } else if (mut.type === "note") {
+        if (!vm[mut.id] || !cur.selected[mut.id] || cur.tiers[mut.id] !== 1) continue;
+        var clean = String(mut.text == null ? "" : mut.text).slice(0, 140);
+        putSet("hv_k:note:" + mut.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: clean.trim() ? clean : "" }));
+      } else if (mut.type === "custom" && mut.payload) {
+        var foldedNew = foldDiacritics(mut.payload.title);
+        var existing = getAllDeckValues(cur).find(function (v) {
+          return foldDiacritics(v.title) === foldedNew;
+        });
+        if (existing) {
+          putSet("hv_k:sel:" + existing.id, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 1 }));
+        } else {
+          var finalId = (!vm[mut.payload.id] && /^c_[a-f0-9]{10}$/.test(mut.payload.id))
+            ? mut.payload.id
+            : generateCustomId(vm);
+          mut.payload.id = finalId;
+          putSet("hv_k:custom:" + finalId, JSON.stringify({
+            e: epoch,
+            t: ts,
+            o: opTok,
+            id: finalId,
+            title: mut.payload.title.slice(0, 60),
+            desc: (mut.payload.desc || "").slice(0, 90)
+          }));
+          putSet("hv_k:sel:" + finalId, JSON.stringify({ e: epoch, t: ts, o: opTok, v: 1 }));
+        }
+      } else if (mut.type === "step") {
+        var clamped = clampValidStep(cur, mut.step);
+        putSet("hv_k:step", JSON.stringify({ e: epoch, t: ts, o: opTok, v: clamped }));
+      }
+
+      applySingleMutationInMemory(cur, mut);
+    }
+
+    var setPairs = [];
+    for (var s = 0; s < setOrder.length; s++) {
+      var sk = setOrder[s];
+      if (setMap[sk] !== undefined) {
+        setPairs.push([sk, setMap[sk]]);
+      }
+    }
+    return {
+      set: setPairs,
+      remove: Object.keys(removeMap)
+    };
+  }
+
+  /* Tranzacție atomică pe chei granulare hv_k:* fără removeItem prematur, cu păstrarea overlay-ului vizibil în personalState la QuotaExceededError */
+  function commitGranularMutation(mutDesc, noteIdOpt) {
+    if (isSharedReadonlyMode() || pageUnloading) return false;
+    localMutationSeq++;
+
+    var candidateMutations = appendAndCoalesceMutation(unpersistedMutations, mutDesc);
+
+    if (unpersistedFullReplacement !== null) {
+      var repEpoch = "ep_rep_" + generateCustomId(null);
+      var oldGranular = listGranularKeys();
+      var repSnap = extractCoreSnapshot(unpersistedFullReplacement);
+      var repWrapped = canonicalizeState(unpersistedFullReplacement, repEpoch, repSnap);
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(repWrapped));
+        for (var rg = 0; rg < oldGranular.length; rg++) {
+          localStorage.removeItem(oldGranular[rg]);
+        }
+        unpersistedFullReplacement = null;
+      } catch (repErr) {
+        unpersistedMutations = candidateMutations;
+        personalState = replayMutationsOnState(repWrapped, unpersistedMutations);
+        ui.storageError = true;
+        syncStorageAlertDom();
+        return false;
+      }
+    }
+
+    var meta = inspectPersistedMeta();
+    if (!meta.ok) {
+      unpersistedMutations = candidateMutations;
+      personalState = replayMutationsOnState(createEmptyState(), unpersistedMutations);
+      ui.storageError = true;
+      syncStorageAlertDom();
+      return false;
+    }
+
+    var currentPersisted = readPersistedState();
+    var epoch = currentPersisted._hvEpoch || meta.epoch || "ep_empty";
+    var plan = buildPlanFromMutationList(currentPersisted, epoch, candidateMutations);
+    var setPairs = plan.set || [];
+    var removeKeys = plan.remove || [];
+
+    if (setPairs.length === 0 && removeKeys.length === 0) {
+      return true;
+    }
+
+    var removeKeysMap = {};
+    for (var rIdx = 0; rIdx < removeKeys.length; rIdx++) {
+      removeKeysMap[removeKeys[rIdx]] = true;
+    }
+
+    var setBackups = [];
+    for (var i = 0; i < setPairs.length; i++) {
+      var sk = setPairs[i][0];
+      var b1 = readRawStorageKey(sk);
+      setBackups.push([sk, b1.ok ? b1.raw : null]);
+    }
+
+    var writtenCount = 0;
+    try {
+      for (var w = 0; w < setPairs.length; w++) {
+        localStorage.setItem(setPairs[w][0], setPairs[w][1]);
+        writtenCount++;
+      }
+
+      var nextState = readPersistedState(removeKeysMap);
+      localStorage.setItem(LS_KEY, JSON.stringify(nextState));
+
+      /* Abia DUPĂ ce toate scrierile setItem au reușit complet, curățăm cheile removeKeys */
+      for (var r = 0; r < removeKeys.length; r++) {
+        localStorage.removeItem(removeKeys[r]);
+      }
+
+      unpersistedMutations = [];
+      personalState = nextState;
+
+      if (ui.storageError) {
+        ui.storageError = false;
+        syncStorageAlertDom();
+      }
+    } catch (writeErr) {
+      /* Rollback strict pe cheile setPairs deja atinse înainte de eroare, păstrând modificarea vizibilă în personalState */
+      for (var rb = writtenCount - 1; rb >= 0; rb--) {
+        var bk = setBackups[rb][0];
+        var bv = setBackups[rb][1];
+        try {
+          if (bv === null) {
+            localStorage.removeItem(bk);
+          } else {
+            localStorage.setItem(bk, bv);
+          }
+        } catch (ignoreErr) {}
+      }
+      unpersistedMutations = candidateMutations;
+      personalState = replayMutationsOnState(readPersistedState(), unpersistedMutations);
+      ui.storageError = true;
+      syncStorageAlertDom();
+      return false;
+    }
+
+    var myResetGen = resetGeneration;
+    if (noteIdOpt) {
+      pendingNoteWrites[noteIdOpt] = (pendingNoteWrites[noteIdOpt] || 0) + 1;
+      setTimeout(function () {
+        if (pendingNoteWrites[noteIdOpt]) {
+          pendingNoteWrites[noteIdOpt] = Math.max(0, pendingNoteWrites[noteIdOpt] - 1);
+        }
+      }, 40);
+    }
+
+    broadcastSyncSignal(false);
+    withOptionalLock(function () {
+      if (pageUnloading || isSharedReadonlyMode() || ui.storageError || unpersistedMutations.length > 0 || resetGeneration !== myResetGen) return false;
+      syncMainKeyFromGranular();
+      return true;
+    });
+    schedulePostWriteConverge(myResetGen);
+    return true;
+  }
+
+  function persistSelectValue(id) {
+    return commitGranularMutation({ type: "select", id: id });
+  }
+
+  function persistDeselectValue(id) {
+    return commitGranularMutation({ type: "deselect", id: id });
+  }
+
+  function persistSetTier(id, tierNum) {
+    return commitGranularMutation({ type: "tier", id: id, tier: tierNum });
+  }
+
+  function persistAssignRemainingToTier5(moveToStep3) {
+    return commitGranularMutation({ type: "batch5", step3: !!moveToStep3 });
+  }
+
+  function persistSetNote(id, text) {
+    var clean = String(text == null ? "" : text).slice(0, 140);
+    return commitGranularMutation({ type: "note", id: id, text: clean }, id);
+  }
+
+  function persistAddCustomValue(payload) {
+    return commitGranularMutation({ type: "custom", payload: payload });
+  }
+
+  function persistGotoStep(nextStep) {
+    return commitGranularMutation({ type: "step", step: nextStep });
+  }
+
+  /* Înlocuire completă atomică (import explicit din #harta=... sau „Reia de la zero”): NICIODATĂ removeItem înainte ca setItem să reușească! */
+  function applyFullReplacementSync(newStateOrNull, replacementEpoch) {
+    var gKeys = listGranularKeys();
+
+    if (newStateOrNull === null) {
+      try {
+        localStorage.removeItem(LS_KEY);
+        for (var k = 0; k < gKeys.length; k++) {
+          localStorage.removeItem(gKeys[k]);
+        }
+        unpersistedFullReplacement = null;
+        unpersistedMutations = [];
+        personalState = createEmptyState();
+        if (ui.storageError) {
+          ui.storageError = false;
+        }
+        syncStorageAlertDom();
+        return true;
+      } catch (err) {
+        ui.storageError = true;
+        syncStorageAlertDom();
+        return false;
+      }
+    }
+
+    var clean = sanitizeLoadedState(newStateOrNull);
+    var snap = extractCoreSnapshot(clean);
+    var wrapped = canonicalizeState(clean, replacementEpoch, snap);
+    var serialized = JSON.stringify(wrapped);
+
+    try {
+      /* Scrie ÎNTÂI noua stare completă în LS_KEY; dacă setItem aruncă QuotaExceededError, 0 chei existente au fost șterse! */
+      localStorage.setItem(LS_KEY, serialized);
+      for (var j = 0; j < gKeys.length; j++) {
+        localStorage.removeItem(gKeys[j]);
+      }
+      unpersistedFullReplacement = null;
+      unpersistedMutations = [];
+      personalState = wrapped;
+      if (ui.storageError) {
+        ui.storageError = false;
+      }
+      syncStorageAlertDom();
+      return true;
+    } catch (err) {
+      /* Stocarea persistentă rămâne 100% intactă, iar starea importată rămâne vizibilă și exportabilă în memoria filei curente */
+      unpersistedFullReplacement = clean;
+      unpersistedMutations = [];
+      personalState = wrapped;
+      ui.storageError = true;
+      syncStorageAlertDom();
+      return false;
+    }
+  }
+
+  function commitFullReplacement(newStateOrNull) {
+    localMutationSeq++;
+    resetGeneration++;
+    if (postWriteConvergeTimer) {
+      clearTimeout(postWriteConvergeTimer);
+      postWriteConvergeTimer = null;
+    }
+    var replacementEpoch = "ep_rep_" + generateCustomId(null);
+    var ok = applyFullReplacementSync(newStateOrNull, replacementEpoch);
+    if (ok) {
+      broadcastSyncSignal(true);
+    }
+    return Promise.resolve(ok);
+  }
+
+  function sanitizeLoadedState(raw) {
+    var st = createEmptyState();
+    if (!raw || typeof raw !== "object") return st;
+
+    var seenCustomIds = {};
+    PREDEFINED_VALUES.forEach(function (v) { seenCustomIds[v.id] = true; });
+
+    if (Array.isArray(raw.custom)) {
+      raw.custom.forEach(function (item) {
+        if (!item || typeof item !== "object") return;
+        var title = String(item.title || "").trim().slice(0, 60);
+        if (!title) return;
+        var desc = String(item.desc || "").trim().slice(0, 90);
+        var rawId = typeof item.id === "string" ? item.id.trim() : "";
+        var id = (/^c(?:\d+|_[a-z0-9_-]{3,36})$/i.test(rawId) && !seenCustomIds[rawId])
+          ? rawId
+          : generateCustomId(seenCustomIds);
+        seenCustomIds[id] = true;
+        st.custom.push({ id: id, title: title, desc: desc, custom: true });
+      });
+    }
+
+    var validIds = {};
+    PREDEFINED_VALUES.forEach(function (v) { validIds[v.id] = true; });
+    st.custom.forEach(function (v) { validIds[v.id] = true; });
+
+    if (raw.selected && typeof raw.selected === "object") {
+      Object.keys(raw.selected).forEach(function (id) {
+        if (raw.selected[id] && validIds[id]) {
+          st.selected[id] = true;
+        }
+      });
+    }
+
+    if (raw.tiers && typeof raw.tiers === "object") {
+      Object.keys(raw.tiers).forEach(function (id) {
+        var t = Number(raw.tiers[id]);
+        if (validIds[id] && st.selected[id] && t >= 1 && t <= 5) {
+          st.tiers[id] = t;
+        }
+      });
+    }
+
+    if (raw.notes && typeof raw.notes === "object") {
+      Object.keys(raw.notes).forEach(function (id) {
+        if (validIds[id] && typeof raw.notes[id] === "string") {
+          var cleanNote = raw.notes[id].slice(0, 140);
+          if (cleanNote.trim()) {
+            st.notes[id] = cleanNote;
+          }
+        }
+      });
+    }
+
+    var selCount = Object.keys(st.selected).length;
+    var allocCount = Object.keys(st.tiers).length;
+    var step = Number(raw.step);
+    if (step === 3 && allocCount > 0 && allocCount === selCount) {
+      st.step = 3;
+    } else if ((step === 2 || step === 3) && selCount > 0) {
+      st.step = 2;
+    } else {
+      st.step = 1;
+    }
+    return st;
+  }
+
+  function loadPersonalState() {
+    return reloadPersonalStateFromStorage();
+  }
+
+  function hasPersonalSavedData() {
+    var st = readPersistedState();
+    return Object.keys(st.selected).length > 0 || st.custom.length > 0;
+  }
+
+  function isSharedReadonlyMode() {
+    return sharedState !== null || sharedDecodeError;
+  }
+
+  function getActiveState() {
+    return sharedState !== null ? sharedState : personalState;
+  }
+
+  /* Codificare UTF-8 <-> base64url pentru #harta=... */
+  function encodeBase64Url(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function decodeBase64Url(b64url) {
+    var clean = String(b64url || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+    if (!clean || /[^A-Za-z0-9+/]/.test(clean)) {
+      throw new Error("Format invalid");
+    }
+    var pad = clean.length % 4;
+    if (pad === 1) throw new Error("Lungime invalidă");
+    if (pad > 0) clean += "====".slice(pad);
+    var bin = atob(clean);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  function encodeStateToHashPayload(st) {
+    var pList = [];
+    var cList = [];
+    var all = getAllDeckValues(st);
+
+    all.forEach(function (val) {
+      if (!st.selected[val.id]) return;
+      var tier = st.tiers[val.id] || 5;
+      var note = tier === 1 && st.notes[val.id] ? String(st.notes[val.id]).trim() : "";
+      if (val.custom) {
+        var cEntry = [val.title, val.desc || "", tier];
+        if (note) cEntry.push(note);
+        cList.push(cEntry);
+      } else {
+        var idx = parseInt(val.id.slice(1), 10);
+        var pEntry = [idx, tier];
+        if (note) pEntry.push(note);
+        pList.push(pEntry);
+      }
+    });
+
+    var payload = { v: 1, p: pList };
+    if (cList.length > 0) payload.c = cList;
+    return encodeBase64Url(JSON.stringify(payload));
+  }
+
+  function decodeHashPayloadToState(encoded) {
+    var jsonStr = decodeBase64Url(encoded);
+    var payload = JSON.parse(jsonStr);
+    if (!payload || typeof payload !== "object" || payload.v !== 1) {
+      throw new Error("Versiune necunoscută");
+    }
+    var st = createEmptyState();
+    st.step = 3;
+
+    if (Array.isArray(payload.p)) {
+      payload.p.forEach(function (entry) {
+        if (!Array.isArray(entry) || entry.length < 2) return;
+        var idx = Number(entry[0]);
+        var tier = Number(entry[1]);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= PREDEFINED_VALUES.length) return;
+        if (!Number.isInteger(tier) || tier < 1 || tier > 5) return;
+        var id = "p" + idx;
+        st.selected[id] = true;
+        st.tiers[id] = tier;
+        if (tier === 1 && typeof entry[2] === "string" && entry[2].trim()) {
+          st.notes[id] = entry[2].trim().slice(0, 140);
+        }
+      });
+    }
+
+    if (Array.isArray(payload.c)) {
+      payload.c.forEach(function (entry, i) {
+        if (!Array.isArray(entry) || entry.length < 3) return;
+        var title = String(entry[0] || "").trim().slice(0, 60);
+        if (!title) return;
+        var desc = String(entry[1] || "").trim().slice(0, 90);
+        var tier = Number(entry[2]);
+        if (!Number.isInteger(tier) || tier < 1 || tier > 5) return;
+        var id = "c" + (i + 1);
+        st.custom.push({ id: id, title: title, desc: desc, custom: true });
+        st.selected[id] = true;
+        st.tiers[id] = tier;
+        if (tier === 1 && typeof entry[3] === "string" && entry[3].trim()) {
+          st.notes[id] = entry[3].trim().slice(0, 140);
+        }
+      });
+    }
+
+    if (Object.keys(st.selected).length === 0) {
+      throw new Error("Hartă goală");
+    }
+    return st;
+  }
+
+  function buildShareUrl(st) {
+    var encoded = encodeStateToHashPayload(st);
+    var base = (window.location.origin && window.location.origin !== "null")
+      ? (window.location.origin + window.location.pathname)
+      : window.location.href.split("#")[0];
+    return base + "#harta=" + encoded;
+  }
+
+  /* Interogări deterministe asupra valorilor */
+  function getAllDeckValues(st) {
+    var combined = PREDEFINED_VALUES.slice();
+    if (st.custom && st.custom.length > 0) {
+      st.custom.forEach(function (c) {
+        combined.push(c);
+      });
+      combined.sort(function (a, b) {
+        return roCollator.compare(a.title, b.title);
+      });
+    }
+    return combined;
+  }
+
+  function getValueMap(st) {
+    var map = {};
+    PREDEFINED_VALUES.forEach(function (v) { map[v.id] = v; });
+    (st.custom || []).forEach(function (v) { map[v.id] = v; });
+    return map;
+  }
+
+  function getSelectedValues(st) {
+    return getAllDeckValues(st).filter(function (v) {
+      return !!st.selected[v.id];
+    });
+  }
+
+  function getUnallocatedValues(st) {
+    return getSelectedValues(st).filter(function (v) {
+      return !st.tiers[v.id];
+    });
+  }
+
+  function getTierValues(st, tierNum) {
+    return getSelectedValues(st).filter(function (v) {
+      return st.tiers[v.id] === tierNum;
+    });
+  }
+
+  /* Formatare text curat pentru Trimite / Copiază ca text */
+  function formatPlainTextMap(st) {
+    var lines = ["HARTA VALORILOR MELE", ""];
+    TIERS_META.forEach(function (tm, idx) {
+      lines.push(tm.exportTitle);
+      var vals = getTierValues(st, tm.tier);
+      if (vals.length === 0) {
+        lines.push("• (nicio valoare așezată)");
+      } else {
+        vals.forEach(function (v) {
+          var note = tm.tier === 1 && st.notes[v.id] ? String(st.notes[v.id]).trim() : "";
+          if (note) {
+            lines.push("• " + v.title + " — „" + note + "”");
+          } else {
+            lines.push("• " + v.title);
+          }
+        });
+      }
+      if (idx < TIERS_META.length - 1) {
+        lines.push("");
+      }
+    });
+    return lines.join("\n");
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return fallbackCopyText(text);
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("Copierea nu a reușit"));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  function setShareFeedback(msg, isError) {
+    ui.shareFeedback = msg;
+    ui.shareFeedbackError = !!isError;
+    var toastEl = document.getElementById("share-status-region");
+    if (toastEl) {
+      if (!msg) {
+        toastEl.innerHTML = "";
+      } else {
+        toastEl.innerHTML = '<div class="status-toast' + (isError ? " is-error" : "") + '">' + esc(msg) + "</div>";
+      }
+    }
+  }
+
+  /* Generare imagine PNG High-DPI pe <canvas> */
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    var radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function breakOverlongWord(ctx, word, maxWidth) {
+    var chars = Array.from(String(word || ""));
+    if (chars.length === 0) return [""];
+    var chunks = [];
+    var cur = "";
+    for (var i = 0; i < chars.length; i++) {
+      var next = cur + chars[i];
+      if (cur.length > 0 && ctx.measureText(next).width > maxWidth) {
+        chunks.push(cur);
+        cur = chars[i];
+      } else {
+        cur = next;
+      }
+    }
+    if (cur.length > 0) {
+      chunks.push(cur);
+    }
+    return chunks;
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    if (words.length === 0) return [""];
+    var lines = [];
+    var current = "";
+
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i];
+      if (!current) {
+        if (ctx.measureText(word).width <= maxWidth) {
+          current = word;
+        } else {
+          var brokenFirst = breakOverlongWord(ctx, word, maxWidth);
+          for (var b = 0; b < brokenFirst.length - 1; b++) {
+            lines.push(brokenFirst[b]);
+          }
+          current = brokenFirst[brokenFirst.length - 1];
+        }
+      } else {
+        var candidate = current + " " + word;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          current = candidate;
+        } else if (ctx.measureText(word).width <= maxWidth) {
+          lines.push(current);
+          current = word;
+        } else {
+          var remaining = maxWidth - ctx.measureText(current + " ").width;
+          if (remaining >= 80) {
+            var brokenJoined = breakOverlongWord(ctx, candidate, maxWidth);
+            for (var k = 0; k < brokenJoined.length - 1; k++) {
+              lines.push(brokenJoined[k]);
+            }
+            current = brokenJoined[brokenJoined.length - 1];
+          } else {
+            lines.push(current);
+            var brokenNext = breakOverlongWord(ctx, word, maxWidth);
+            for (var m = 0; m < brokenNext.length - 1; m++) {
+              lines.push(brokenNext[m]);
+            }
+            current = brokenNext[brokenNext.length - 1];
+          }
+        }
+      }
+    }
+
+    if (current) {
+      lines.push(current);
+    }
+    return lines.length > 0 ? lines : [""];
+  }
+
+  function generateMapCanvas(st) {
+    var W = 1080;
+    var DPR = 2;
+    var PAD = 52;
+    var INNER_W = W - PAD * 2;
+    var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+    var scratch = document.createElement("canvas");
+    var mctx = scratch.getContext("2d");
+
+    function runPass(ctx, draw) {
+      var y = PAD;
+
+      /* Titlu & meta */
+      if (draw) {
+        ctx.fillStyle = "#F6F3EC";
+        ctx.fillRect(0, 0, W, ctx.canvas.height / DPR);
+
+        ctx.fillStyle = "#1E2320";
+        ctx.font = "700 38px " + FONT;
+        ctx.textBaseline = "top";
+        ctx.fillText("Harta valorilor mele", PAD, y);
+      }
+      y += 48;
+
+      var totalSel = getSelectedValues(st).length;
+      var coreCount = getTierValues(st, 1).length + getTierValues(st, 2).length;
+      var dateStr = new Date().toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
+      var metaLine = totalSel + " valori așezate pe 5 trepte  ·  Nucleu: " + coreCount + " valori  ·  " + dateStr;
+      ctx.font = "500 18px " + FONT;
+      var metaLines = wrapCanvasText(ctx, metaLine, INNER_W);
+
+      if (draw) {
+        ctx.fillStyle = "#4D5550";
+        metaLines.forEach(function (ml, idx) {
+          ctx.fillText(ml, PAD, y + idx * 24);
+        });
+      }
+      y += metaLines.length * 24 + 10;
+
+      if (draw) {
+        ctx.strokeStyle = "#DCD6C8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(PAD, y);
+        ctx.lineTo(W - PAD, y);
+        ctx.stroke();
+      }
+      y += 26;
+
+      /* Cele 5 trepte */
+      TIERS_META.forEach(function (tm) {
+        var vals = getTierValues(st, tm.tier);
+        var boxPadX = 26;
+        var boxPadY = 22;
+        var contentW = INNER_W - boxPadX * 2;
+        var boxStart = y;
+        var cy = y + boxPadY;
+
+        var titleH = 26;
+        var subH = tm.subtitle ? 22 : 0;
+        cy += titleH + subH + 14;
+
+        /* Calculăm înălțimea conținutului treptei */
+        var notesItems = [];
+        var pillLayout = [];
+        var pillsTotalH = 0;
+        var pillPadX = 16;
+        var pillPadY = 9;
+        var pillLineH = 22;
+
+        if (vals.length === 0) {
+          cy += 24;
+        } else {
+          ctx.font = "600 18px " + FONT;
+          var px = 0;
+          var py = 0;
+          var rowMaxH = 0;
+          var gapX = 10;
+          var gapY = 10;
+          var maxPillTextW = contentW - pillPadX * 2;
+
+          vals.forEach(function (v) {
+            var pLines = wrapCanvasText(ctx, v.title, maxPillTextW);
+            var widestLine = 0;
+            for (var li = 0; li < pLines.length; li++) {
+              var lw = ctx.measureText(pLines[li]).width;
+              if (lw > widestLine) widestLine = lw;
+            }
+            var pillW = Math.min(contentW, Math.ceil(widestLine) + pillPadX * 2);
+            var pillH = pillPadY * 2 + pLines.length * pillLineH;
+
+            if (px > 0 && px + pillW > contentW) {
+              px = 0;
+              py += rowMaxH + gapY;
+              rowMaxH = 0;
+            }
+            if (pillH > rowMaxH) rowMaxH = pillH;
+
+            pillLayout.push({ lines: pLines, x: px, y: py, w: pillW, h: pillH });
+            px += pillW + gapX;
+
+            if (tm.tier === 1 && st.notes[v.id] && String(st.notes[v.id]).trim()) {
+              notesItems.push({ title: v.title, note: String(st.notes[v.id]).trim() });
+            }
+          });
+          pillsTotalH = py + rowMaxH;
+          cy += pillsTotalH;
+
+          if (notesItems.length > 0) {
+            cy += 16;
+            ctx.font = "400 16px " + FONT;
+            notesItems.forEach(function (ni) {
+              var fullText = ni.title + ": „" + ni.note + "”";
+              var wrapped = wrapCanvasText(ctx, fullText, contentW - 18);
+              ni.wrapped = wrapped;
+              cy += wrapped.length * 23 + 8;
+            });
+          }
+        }
+
+        var boxH = (cy + boxPadY) - boxStart;
+
+        if (draw) {
+          var bgFill = tm.tier === 1 ? "#F7F0E4" : (tm.tier === 2 ? "#EAF1ED" : "#FCFBF8");
+          var borderStroke = tm.tier === 1 ? "#D9C3A5" : (tm.tier === 2 ? "#BDCEC4" : "#DCD6C8");
+          var headingColor = tm.tier === 1 ? "#563017" : (tm.tier === 2 ? "#1F4535" : "#1E2320");
+
+          drawRoundedRect(ctx, PAD, boxStart, INNER_W, boxH, 16);
+          ctx.fillStyle = bgFill;
+          ctx.fill();
+          ctx.strokeStyle = borderStroke;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          var dy = boxStart + boxPadY;
+          ctx.fillStyle = headingColor;
+          ctx.font = "700 21px " + FONT;
+          ctx.fillText(tm.exportTitle, PAD + boxPadX, dy);
+
+          ctx.fillStyle = "#4D5550";
+          ctx.font = "600 15px " + FONT;
+          var countLabel = vals.length === 1 ? "1 valoare" : vals.length + " valori";
+          var cw = ctx.measureText(countLabel).width;
+          ctx.fillText(countLabel, PAD + INNER_W - boxPadX - cw, dy + 3);
+
+          dy += titleH;
+          if (tm.subtitle) {
+            ctx.fillStyle = "#4D5550";
+            ctx.font = "italic 400 16px " + FONT;
+            ctx.fillText(tm.subtitle, PAD + boxPadX, dy);
+            dy += subH;
+          }
+          dy += 14;
+
+          if (vals.length === 0) {
+            ctx.fillStyle = "#4D5550";
+            ctx.font = "italic 400 16px " + FONT;
+            ctx.fillText("Nicio valoare așezată pe această treaptă", PAD + boxPadX, dy + 2);
+          } else {
+            var pillBorder = tm.tier === 1 ? "#CEB493" : (tm.tier === 2 ? "#9EB9AB" : "#C2BBAE");
+            pillLayout.forEach(function (pl) {
+              var rx = PAD + boxPadX + pl.x;
+              var ry = dy + pl.y;
+              var cornerR = Math.min(20, pl.h / 2);
+              drawRoundedRect(ctx, rx, ry, pl.w, pl.h, cornerR);
+              ctx.fillStyle = "#FCFBF8";
+              ctx.fill();
+              ctx.strokeStyle = pillBorder;
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+
+              ctx.fillStyle = "#1E2320";
+              ctx.font = "600 18px " + FONT;
+              pl.lines.forEach(function (pline, lIdx) {
+                ctx.fillText(pline, rx + pillPadX, ry + pillPadY + lIdx * pillLineH + 1);
+              });
+            });
+
+            if (notesItems.length > 0) {
+              var ny = dy + pillsTotalH + 16;
+              ctx.strokeStyle = borderStroke;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(PAD + boxPadX, ny - 6);
+              ctx.lineTo(PAD + INNER_W - boxPadX, ny - 6);
+              ctx.stroke();
+
+              notesItems.forEach(function (ni) {
+                ctx.fillStyle = "#7A4624";
+                ctx.beginPath();
+                ctx.arc(PAD + boxPadX + 5, ny + 9, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "#1E2320";
+                ctx.font = "400 16px " + FONT;
+                ni.wrapped.forEach(function (wline) {
+                  ctx.fillText(wline, PAD + boxPadX + 16, ny);
+                  ny += 23;
+                });
+                ny += 8;
+              });
+            }
+          }
+        }
+
+        y = boxStart + boxH + 18;
+      });
+
+      y += 6;
+      if (draw) {
+        ctx.fillStyle = "#4D5550";
+        ctx.font = "400 14px " + FONT;
+        ctx.fillText("Harta valorilor  ·  generată local în browser", PAD, y);
+      }
+      y += 22 + PAD;
+      return y;
+    }
+
+    var totalHeight = runPass(mctx, false);
+    var canvas = document.createElement("canvas");
+    canvas.width = W * DPR;
+    canvas.height = totalHeight * DPR;
+    var ctx = canvas.getContext("2d");
+    ctx.scale(DPR, DPR);
+    runPass(ctx, true);
+    return canvas;
+  }
+
+  function downloadMapPng() {
+    var st = getActiveState();
+    try {
+      var canvas = generateMapCanvas(st);
+      var finishDownload = function (url, revoke) {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "harta-valorilor.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revoke) {
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        }
+        setShareFeedback("Imaginea PNG a fost generată și descărcată.", false);
+      };
+
+      if (typeof canvas.toBlob === "function") {
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            finishDownload(canvas.toDataURL("image/png"), false);
+            return;
+          }
+          finishDownload(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        finishDownload(canvas.toDataURL("image/png"), false);
+      }
+    } catch (err) {
+      setShareFeedback("Nu s-a putut genera imaginea PNG. Poți folosi copierea ca text.", true);
+    }
+  }
+
+  /* Randare Header / Stepper */
+  function renderStepper() {
+    var nav = document.getElementById("stepper-nav");
+    if (isSharedReadonlyMode()) {
+      nav.style.display = "none";
+      return;
+    }
+    nav.style.display = "";
+
+    var st = personalState;
+    var selCount = getSelectedValues(st).length;
+    var unallocCount = getUnallocatedValues(st).length;
+    var step2Enabled = selCount > 0;
+    var step3Enabled = selCount > 0 && unallocCount === 0;
+
+    nav.innerHTML =
+      '<button type="button" class="step-tab' + (st.step === 1 ? " is-active" : "") + '" data-action="goto-step" data-step="1"' + (st.step === 1 ? ' aria-current="step"' : "") + ">" +
+        '<span>1. Valori</span>' +
+        (selCount > 0 ? '<span class="step-count">' + selCount + "</span>" : "") +
+      "</button>" +
+      '<button type="button" class="step-tab' + (st.step === 2 ? " is-active" : "") + '" data-action="goto-step" data-step="2"' + (!step2Enabled ? " disabled" : "") + (st.step === 2 ? ' aria-current="step"' : "") + ">" +
+        "<span>2. Trepte</span>" +
+      "</button>" +
+      '<button type="button" class="step-tab' + (st.step === 3 ? " is-active" : "") + '" data-action="goto-step" data-step="3"' + (!step3Enabled ? " disabled" : "") + (st.step === 3 ? ' aria-current="step"' : "") + ">" +
+        "<span>3. Harta mea</span>" +
+      "</button>";
+  }
+
+  function getStep1GuidanceText(selCount) {
+    if (selCount > 0 && selCount < 12) {
+      return "Reper orientativ: în jur de 12–20 de valori (poți continua oricând).";
+    }
+    if (selCount >= 12 && selCount <= 20) {
+      return "Ai ales o selecție echilibrată (reper orientativ: 12–20).";
+    }
+    if (selCount > 20) {
+      return "Poți păstra toate valorile alese sau le poți tria la pasul următor.";
+    }
+    return "Alege cel puțin o valoare pentru a merge la treptele de prioritate.";
+  }
+
+  function renderStep1FilterGroupHtml(totalCount, selCount) {
+    if (selCount <= 0) return "";
+    return (
+      '<div class="filter-group" role="group" aria-label="Filtru afișare valori">' +
+        '<button type="button" class="filter-pill' + (ui.filterMode === "all" ? " is-active" : "") + '" data-action="set-filter" data-filter="all">Toate (' + totalCount + ")</button>" +
+        '<button type="button" class="filter-pill' + (ui.filterMode === "selected" ? " is-active" : "") + '" data-action="set-filter" data-filter="selected">Alese (' + selCount + ")</button>" +
+      "</div>"
+    );
+  }
+
+  /* Randare Pasul 1 */
+  function renderStep1() {
+    var st = personalState;
+    var allValues = getAllDeckValues(st);
+    var selValues = getSelectedValues(st);
+    var selCount = selValues.length;
+    if (selCount === 0 && ui.filterMode === "selected") {
+      ui.filterMode = "all";
+    }
+    var qFolded = foldDiacritics(ui.searchQuery.trim());
+
+    var filtered = allValues.filter(function (v) {
+      if (ui.filterMode === "selected" && !st.selected[v.id]) return false;
+      if (!qFolded) return true;
+      return foldDiacritics(v.title).indexOf(qFolded) !== -1 || foldDiacritics(v.desc).indexOf(qFolded) !== -1;
+    });
+
+    var guidanceText = getStep1GuidanceText(selCount);
+
+    var html = "";
+    html += '<section class="step-intro">';
+    html += "<h1>Ce contează pentru tine?</h1>";
+    html += '<p class="lead">Valorile nu sunt obiective pe care le bifezi și le tai de pe listă, ci direcții vii care îți dau sens și te hrănesc zi de zi. Alege atât valorile pe care le trăiești acum, cât și pe cele de care simți că ai mai multă nevoie în perioada asta, personal și profesional. Ca reper orientativ blând, te poți opri în jur de 12–20 de valori.</p>';
+    html += "</section>";
+
+    /* Toolbar căutare + adăugare + filtru */
+    html += '<div class="deck-toolbar">';
+    html += '<div class="search-wrap' + (ui.searchQuery ? " has-clear" : "") + '">';
+    html += '<label for="value-search-input" class="sr-only">Caută o valoare după cuvânt</label>';
+    html += ICONS.search;
+    html += '<input type="search" id="value-search-input" placeholder="Caută după cuvânt (ex. liniște, curaj)…" value="' + esc(ui.searchQuery) + '" autocomplete="off">';
+    if (ui.searchQuery) {
+      html += '<button type="button" class="search-clear" data-action="clear-search" aria-label="Șterge căutarea">' + ICONS.close + "</button>";
+    }
+    html += "</div>";
+
+    html += '<div class="toolbar-actions">';
+    html += '<button type="button" class="btn btn-secondary" id="btn-toggle-custom" data-action="toggle-custom-form" aria-expanded="' + (ui.customFormOpen ? "true" : "false") + '">+ Adaugă o valoare cu cuvintele tale</button>';
+    html += renderStep1FilterGroupHtml(allValues.length, selCount);
+    html += "</div>";
+    html += "</div>";
+
+    /* Panou inline adăugare valoare proprie */
+    if (ui.customFormOpen) {
+      html += '<form class="custom-panel" id="custom-value-form" novalidate>';
+      html += "<h2>Adaugă o valoare cu cuvintele tale</h2>";
+      html += '<div class="custom-grid">';
+      html += "<div>";
+      html += '<label class="field-label" for="custom-val-title">Numele valorii</label>';
+      html += '<input type="text" id="custom-val-title" maxlength="60" placeholder="ex. Natură, Răbdare, Spiritualitate…" value="' + esc(ui.customDraftTitle) + '" required>';
+      html += "</div>";
+      html += "<div>";
+      html += '<label class="field-label" for="custom-val-desc">Descriere scurtă (opțional)</label>';
+      html += '<input type="text" id="custom-val-desc" maxlength="90" placeholder="Ce înseamnă pe scurt pentru tine" value="' + esc(ui.customDraftDesc) + '">';
+      html += "</div>";
+      html += "</div>";
+      if (ui.customFormError) {
+        html += '<p class="form-error" role="alert">' + esc(ui.customFormError) + "</p>";
+      }
+      html += '<div class="custom-actions">';
+      html += '<button type="submit" class="btn btn-primary" id="btn-save-custom">Adaugă și selectează</button>';
+      html += '<button type="button" class="btn btn-subtle" data-action="close-custom-form">Anulează</button>';
+      html += "</div>";
+      html += "</form>";
+    }
+
+    /* Grid carduri valori */
+    html += '<div id="values-grid-region">';
+    html += renderValuesGridInner(filtered, st);
+    html += "</div>";
+
+    html += '<div id="step1-reset-region">';
+    if (selCount > 0) {
+      html += renderResetArea();
+    }
+    html += "</div>";
+
+    /* Bară discretă jos */
+    html += '<div class="bottom-dock-spacer"></div>';
+    html += '<div class="bottom-dock" role="region" aria-label="Progres selecție">';
+    html += '<div class="dock-inner">';
+    html += '<div class="dock-status">';
+    html += '<span class="dock-primary-text tabular" id="step1-selected-count">' + (selCount === 1 ? "1 valoare aleasă" : selCount + " valori alese") + "</span>";
+    html += '<span class="dock-sub-text">' + esc(guidanceText) + "</span>";
+    html += "</div>";
+    html += '<div class="dock-buttons">';
+    html += '<button type="button" class="btn btn-primary btn-grow" id="btn-go-step2" data-action="goto-step" data-step="2"' + (selCount === 0 ? " disabled" : "") + ">";
+    html += "<span>Așază pe trepte</span>" + ICONS.arrowRight;
+    html += "</button>";
+    html += "</div>";
+    html += "</div>";
+    html += "</div>";
+
+    return html;
+  }
+
+  function renderValuesGridInner(filtered, st) {
+    if (filtered.length === 0) {
+      var trimmedQ = ui.searchQuery.trim();
+      var emptyHtml = '<div class="empty-state">';
+      if (trimmedQ) {
+        emptyHtml += "<p>Nicio valoare din listă nu conține „" + esc(trimmedQ) + "”.</p>";
+        emptyHtml += '<button type="button" class="btn btn-secondary" data-action="prefill-custom-from-search">+ Adaugă „' + esc(trimmedQ.slice(0, 40)) + "” ca valoare proprie</button>";
+      } else {
+        emptyHtml += "<p>Nu ai valori selectate încă în acest filtru.</p>";
+        emptyHtml += '<button type="button" class="btn btn-subtle" data-action="set-filter" data-filter="all">Arată toate valorile</button>';
+      }
+      emptyHtml += "</div>";
+      return emptyHtml;
+    }
+
+    var cards = '<div class="values-grid">';
+    filtered.forEach(function (v) {
+      var isSel = !!st.selected[v.id];
+      var tier = st.tiers[v.id];
+      cards += '<button type="button" class="val-tile' + (isSel ? " is-selected" : "") + '" data-action="toggle-value" data-id="' + esc(v.id) + '" aria-pressed="' + (isSel ? "true" : "false") + '">';
+      cards += '<span class="val-check">' + ICONS.check + "</span>";
+      cards += '<span class="val-body">';
+      cards += '<span class="val-head">';
+      cards += '<span class="val-title">' + esc(v.title) + "</span>";
+      if (v.custom || (isSel && tier)) {
+        cards += '<span class="val-badges">';
+        if (v.custom) {
+          cards += '<span class="mini-tag">proprie</span>';
+        }
+        if (isSel && tier) {
+          cards += '<span class="mini-tag tier-tag">T' + tier + "</span>";
+        }
+        cards += "</span>";
+      }
+      cards += "</span>";
+      if (v.desc) {
+        cards += '<span class="val-desc">' + esc(v.desc) + "</span>";
+      }
+      cards += "</span>";
+      cards += "</button>";
+    });
+    cards += "</div>";
+    return cards;
+  }
+
+  /* Randare Pasul 2 */
+  function renderStep2() {
+    var st = personalState;
+    var selValues = getSelectedValues(st);
+    var unalloc = getUnallocatedValues(st);
+    var unallocCount = unalloc.length;
+    var selCount = selValues.length;
+
+    var html = "";
+    html += '<section class="step-intro">';
+    html += "<h1>Așază-le pe trepte de prioritate</h1>";
+    html += '<p class="lead">Mai multe valori pot sta pe același loc, dacă au aceeași greutate pentru tine. Atinge cifra treptei (1–5) pentru a plasa instant fiecare valoare sau atinge o valoare deja așezată ca să o muți.</p>';
+    html += "</section>";
+
+    /* Secțiune valori nealocate */
+    if (unallocCount > 0) {
+      html += '<section class="unallocated-box" aria-labelledby="unalloc-heading">';
+      html += '<div class="section-head-row">';
+      html += '<h2 id="unalloc-heading">Valori de așezat <span class="count-pill">' + (unallocCount === 1 ? "1 rămasă" : unallocCount + " rămase") + "</span></h2>";
+      html += '<button type="button" class="btn btn-subtle" id="btn-rest-tier5" data-action="assign-remaining-tier5">Treci-le rapid pe Treapta 5</button>';
+      html += "</div>";
+      html += '<div class="unalloc-list">';
+      unalloc.forEach(function (v) {
+        html += '<div class="unalloc-row" data-unalloc-id="' + esc(v.id) + '">';
+        html += '<div class="unalloc-info">';
+        html += '<div class="val-title">' + esc(v.title) + (v.custom ? ' <span class="mini-tag">proprie</span>' : "") + "</div>";
+        if (v.desc) {
+          html += '<div class="val-desc">' + esc(v.desc) + "</div>";
+        }
+        html += "</div>";
+        html += '<div class="tier-btn-bar">';
+        html += '<div class="tier-digits" role="group" aria-label="Alege treapta pentru ' + esc(v.title) + '">';
+        for (var t = 1; t <= 5; t++) {
+          html += '<button type="button" class="tier-digit-btn" data-action="set-tier" data-id="' + esc(v.id) + '" data-tier="' + t + '" aria-label="Așază ' + esc(v.title) + " pe Treapta " + t + '">' + t + "</button>";
+        }
+        html += "</div>";
+        html += '<button type="button" class="remove-icon-btn" data-action="remove-value" data-id="' + esc(v.id) + '" aria-label="Scoate ' + esc(v.title) + ' din selecție">' + ICONS.close + "</button>";
+        html += "</div>";
+        html += "</div>";
+      });
+      html += "</div>";
+      html += "</section>";
+    } else {
+      html += '<div class="all-placed-banner" role="status">';
+      html += '<span>Toate cele <strong class="tabular">' + selCount + "</strong> valori alese sunt așezate pe trepte. Atinge orice valoare de mai jos dacă vrei să îi schimbi treapta.</span>";
+      html += "</div>";
+    }
+
+    /* Cele 5 trepte */
+    html += '<div class="tiers-stack">';
+    TIERS_META.forEach(function (tm) {
+      var tVals = getTierValues(st, tm.tier);
+      html += '<section class="tier-section tier-' + tm.tier + '" data-tier-section="' + tm.tier + '" aria-labelledby="tier-head-' + tm.tier + '">';
+      html += '<div class="tier-header">';
+      html += '<div class="tier-title-wrap">';
+      html += '<h2 class="tier-name" id="tier-head-' + tm.tier + '">' + esc(tm.exportTitle) + "</h2>";
+      if (tm.subtitle) {
+        html += '<span class="tier-subtitle">' + esc(tm.subtitle) + "</span>";
+      }
+      html += "</div>";
+      html += '<span class="mini-tag tabular">' + (tVals.length === 1 ? "1 valoare" : tVals.length + " valori") + "</span>";
+      html += "</div>";
+
+      if (tVals.length === 0) {
+        html += '<p class="tier-empty">Nicio valoare așezată încă pe această treaptă.</p>';
+      } else {
+        html += '<div class="placed-items">';
+        tVals.forEach(function (v) {
+          var isOpen = ui.expandedPlacedId === v.id;
+          html += '<div class="placed-item-wrap' + (isOpen ? " is-open" : "") + '" data-placed-id="' + esc(v.id) + '">';
+          html += '<button type="button" class="placed-chip" data-action="toggle-placed-item" data-id="' + esc(v.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">';
+          html += '<span>' + esc(v.title) + "</span>";
+          html += '<span class="chip-hint">' + (isOpen ? "Închide" : "Mută") + ICONS.chevronDown + "</span>";
+          html += "</button>";
+          if (isOpen) {
+            html += '<div class="placed-tray">';
+            if (v.desc) {
+              html += '<p class="placed-tray-desc">' + esc(v.desc) + "</p>";
+            }
+            html += "<div>";
+            html += '<span class="placed-tray-label">Mută pe treapta:</span>';
+            html += '<div class="placed-tray-controls">';
+            html += '<div class="tier-digits" role="group" aria-label="Mută ' + esc(v.title) + ' pe altă treaptă">';
+            for (var k = 1; k <= 5; k++) {
+              var cur = k === tm.tier;
+              html += '<button type="button" class="tier-digit-btn' + (cur ? " is-current" : "") + '" data-action="set-tier" data-id="' + esc(v.id) + '" data-tier="' + k + '" aria-pressed="' + (cur ? "true" : "false") + '" aria-label="Mută ' + esc(v.title) + " pe Treapta " + k + '">' + k + "</button>";
+            }
+            html += "</div>";
+            html += '<button type="button" class="btn btn-danger" data-action="remove-value" data-id="' + esc(v.id) + '">Scoate din selecție</button>';
+            html += "</div>";
+            html += "</div>";
+            html += "</div>";
+          }
+          html += "</div>";
+        });
+        html += "</div>";
+      }
+      html += "</section>";
+    });
+    html += "</div>";
+
+    html += renderResetArea();
+
+    /* Bară navigație jos Pasul 2 */
+    html += '<div class="bottom-dock-spacer"></div>';
+    html += '<div class="bottom-dock" role="region" aria-label="Navigare pasul 2">';
+    html += '<div class="dock-inner">';
+    html += '<div class="dock-status">';
+    if (unallocCount > 0) {
+      html += '<span class="dock-primary-text tabular">' + (unallocCount === 1 ? "Mai este 1 valoare nealocată" : "Mai sunt " + unallocCount + " valori nealocate") + "</span>";
+      html += '<span class="dock-sub-text">Așază-le manual sau treci-le pe Treapta 5 pentru a vedea harta.</span>';
+    } else {
+      html += '<span class="dock-primary-text tabular">Toate cele ' + selCount + " valori sunt așezate</span>";
+      html += '<span class="dock-sub-text">Harta ta este pregătită.</span>';
+    }
+    html += "</div>";
+    html += '<div class="dock-buttons">';
+    html += '<button type="button" class="btn btn-secondary" data-action="goto-step" data-step="1">' + ICONS.arrowLeft + "<span>Valori</span></button>";
+    if (unallocCount > 0) {
+      html += '<button type="button" class="btn btn-primary btn-grow" id="btn-finish-with-tier5" data-action="assign-tier5-and-step3">';
+      html += "<span>Restul pe T5 și vezi harta</span>" + ICONS.arrowRight;
+      html += "</button>";
+    } else {
+      html += '<button type="button" class="btn btn-primary btn-grow" id="btn-go-step3" data-action="goto-step" data-step="3">';
+      html += "<span>Vezi harta mea</span>" + ICONS.arrowRight;
+      html += "</button>";
+    }
+    html += "</div>";
+    html += "</div>";
+    html += "</div>";
+
+    return html;
+  }
+
+  /* Randare Pasul 3 (și vizualizare partajată #harta=...) */
+  function renderStep3() {
+    if (sharedDecodeError) {
+      var errHtml = '<div class="readonly-banner" role="alert">';
+      errHtml += "<h1>Linkul hărții nu a putut fi citit</h1>";
+      errHtml += "<p>Adresa pare incompletă sau deteriorată. Poți reveni la harta din acest browser sau poți începe o hartă nouă.</p>";
+      errHtml += '<div class="readonly-actions">';
+      if (hasPersonalSavedData()) {
+        errHtml += '<button type="button" class="btn btn-primary" data-action="return-personal-map">Deschide harta salvată în acest browser</button>';
+      }
+      errHtml += '<button type="button" class="btn btn-secondary" data-action="start-fresh-from-shared">Începe o hartă nouă de la zero</button>';
+      errHtml += "</div></div>";
+      return errHtml;
+    }
+
+    var readonly = isSharedReadonlyMode();
+    var st = getActiveState();
+    var totalSel = getSelectedValues(st).length;
+    var t1Vals = getTierValues(st, 1);
+    var t2Vals = getTierValues(st, 2);
+    var coreCount = t1Vals.length + t2Vals.length;
+
+    var html = "";
+
+    if (readonly) {
+      html += '<section class="readonly-banner" aria-label="Mod vizualizare link partajat">';
+      html += "<p>Vizualizezi o hartă deschisă dintr-un link. Harta salvată local în browserul tău nu este afectată cât timp rămâi în modul de citire.</p>";
+      html += '<div class="readonly-actions">';
+      html += '<button type="button" class="btn btn-primary" id="btn-edit-shared" data-action="edit-shared-map">' + ICONS.edit + "<span>Editează această hartă</span></button>";
+      html += '<button type="button" class="btn btn-secondary" id="btn-new-from-shared" data-action="start-fresh-from-shared">' + ICONS.plus + "<span>Începe o hartă nouă de la zero</span></button>";
+      if (hasPersonalSavedData()) {
+        html += '<button type="button" class="btn btn-subtle" data-action="return-personal-map">Revino la harta mea salvată</button>';
+      }
+      html += "</div>";
+      html += "</section>";
+    }
+
+    html += '<section class="step-intro">';
+    html += "<h1>Harta valorilor mele</h1>";
+    html += '<p class="lead">Treptele 1 și 2 formează nucleul tău de bază, iar treptele 3–5 susțin echilibrul de zi cu zi.' + (!readonly && t1Vals.length > 0 ? " Opțional, poți nota un rând scurt la valorile esențiale despre cum se văd concret în viața ta." : "") + "</p>";
+    html += '<p class="map-summary-meta tabular">' + totalSel + " valori așezate  ·  Nucleu (Treptele 1–2): " + coreCount + " valori</p>";
+    html += "</section>";
+
+    /* Nucleu: Treapta 1 și Treapta 2 */
+    html += '<div class="core-cluster">';
+
+    /* Treapta 1 */
+    var tm1 = TIERS_META[0];
+    html += '<section class="tier-section tier-1" data-map-tier="1" aria-labelledby="map-tier-1">';
+    html += '<div class="tier-header">';
+    html += '<div class="tier-title-wrap">';
+    html += '<h2 class="tier-name" id="map-tier-1">' + esc(tm1.exportTitle) + "</h2>";
+    html += '<span class="tier-subtitle">' + esc(tm1.subtitle) + "</span>";
+    html += "</div>";
+    html += '<span class="mini-tag tabular">' + (t1Vals.length === 1 ? "1 valoare" : t1Vals.length + " valori") + "</span>";
+    html += "</div>";
+
+    if (t1Vals.length === 0) {
+      html += '<p class="tier-empty">Nicio valoare așezată pe Treapta 1.</p>';
+    } else {
+      html += '<div class="map-tier1-list">';
+      t1Vals.forEach(function (v) {
+        var note = st.notes[v.id] || "";
+        html += '<div class="map-tier1-item" data-map-val-id="' + esc(v.id) + '">';
+        html += '<div class="map-tier1-head">';
+        html += '<span class="map-val-name">' + esc(v.title) + "</span>";
+        if (v.desc) {
+          html += '<span class="map-val-desc">' + esc(v.desc) + "</span>";
+        }
+        html += "</div>";
+        if (readonly) {
+          if (note.trim()) {
+            html += '<p class="readonly-note">„' + esc(note.trim()) + "”</p>";
+          }
+        } else {
+          html += '<div class="note-field-wrap">';
+          html += '<label class="sr-only" for="note-input-' + esc(v.id) + '">Ce înseamnă concret pentru mine: ' + esc(v.title) + "</label>";
+          html += '<textarea rows="1" class="tier1-note-input" id="note-input-' + esc(v.id) + '" data-note-id="' + esc(v.id) + '" maxlength="140" placeholder="Ce înseamnă concret pentru mine?">' + esc(note) + "</textarea>";
+          html += "</div>";
+        }
+        html += "</div>";
+      });
+      html += "</div>";
+    }
+    html += "</section>";
+
+    /* Treapta 2 */
+    var tm2 = TIERS_META[1];
+    html += '<section class="tier-section tier-2" data-map-tier="2" aria-labelledby="map-tier-2">';
+    html += '<div class="tier-header">';
+    html += '<div class="tier-title-wrap">';
+    html += '<h2 class="tier-name" id="map-tier-2">' + esc(tm2.exportTitle) + "</h2>";
+    html += '<span class="tier-subtitle">' + esc(tm2.subtitle) + "</span>";
+    html += "</div>";
+    html += '<span class="mini-tag tabular">' + (t2Vals.length === 1 ? "1 valoare" : t2Vals.length + " valori") + "</span>";
+    html += "</div>";
+    if (t2Vals.length === 0) {
+      html += '<p class="tier-empty">Nicio valoare așezată pe Treapta 2.</p>';
+    } else {
+      html += '<div class="map-pills">';
+      t2Vals.forEach(function (v) {
+        html += '<span class="map-pill" data-map-val-id="' + esc(v.id) + '">' + esc(v.title) + "</span>";
+      });
+      html += "</div>";
+    }
+    html += "</section>";
+    html += "</div>";
+
+    /* Treptele 3, 4, 5 */
+    html += '<div class="support-tiers-grid">';
+    for (var i = 2; i < TIERS_META.length; i++) {
+      var tm = TIERS_META[i];
+      var tVals = getTierValues(st, tm.tier);
+      html += '<section class="tier-section tier-' + tm.tier + '" data-map-tier="' + tm.tier + '" aria-labelledby="map-tier-' + tm.tier + '">';
+      html += '<div class="tier-header">';
+      html += '<div class="tier-title-wrap">';
+      html += '<h2 class="tier-name" id="map-tier-' + tm.tier + '">' + esc(tm.exportTitle) + "</h2>";
+      if (tm.subtitle) {
+        html += '<span class="tier-subtitle">' + esc(tm.subtitle) + "</span>";
+      }
+      html += "</div>";
+      html += '<span class="mini-tag tabular">' + (tVals.length === 1 ? "1 valoare" : tVals.length + " valori") + "</span>";
+      html += "</div>";
+      if (tVals.length === 0) {
+        html += '<p class="tier-empty">Nicio valoare așezată pe această treaptă.</p>';
+      } else {
+        html += '<div class="map-pills">';
+        tVals.forEach(function (v) {
+          html += '<span class="map-pill" data-map-val-id="' + esc(v.id) + '">' + esc(v.title) + "</span>";
+        });
+        html += "</div>";
+      }
+      html += "</section>";
+    }
+    html += "</div>";
+
+    /* Panou Salvare & Trimitere 100% client-side */
+    html += '<section class="share-panel" aria-labelledby="share-heading">';
+    html += '<h2 id="share-heading">Salvează sau trimite harta</h2>';
+    html += '<p class="share-sub">Totul se generează direct în browserul tău — nicio informație nu este trimisă către vreun server.</p>';
+    html += '<div class="share-grid">';
+    html += '<button type="button" class="btn btn-primary" id="btn-share-map" data-action="share-map">' + ICONS.share + "<span>Trimite</span></button>";
+    html += '<button type="button" class="btn btn-secondary" id="btn-copy-text" data-action="copy-text">' + ICONS.copy + "<span>Copiază ca text</span></button>";
+    html += '<button type="button" class="btn btn-secondary" id="btn-save-png" data-action="save-png">' + ICONS.image + "<span>Salvează ca imagine (PNG)</span></button>";
+    html += '<button type="button" class="btn btn-secondary" id="btn-copy-link" data-action="copy-link">' + ICONS.link + "<span>Copiază linkul hărții mele</span></button>";
+    html += "</div>";
+    html += '<div id="share-status-region" role="status" aria-live="polite">';
+    if (ui.shareFeedback) {
+      html += '<div class="status-toast' + (ui.shareFeedbackError ? " is-error" : "") + '">' + esc(ui.shareFeedback) + "</div>";
+    }
+    html += "</div>";
+    html += "</section>";
+
+    if (!readonly) {
+      html += '<div class="step3-footer-nav">';
+      html += '<div class="footer-back-links">';
+      html += '<button type="button" class="btn btn-secondary" data-action="goto-step" data-step="2">' + ICONS.arrowLeft + "<span>Modifică treptele</span></button>";
+      html += '<button type="button" class="btn btn-subtle" data-action="goto-step" data-step="1"><span>Adaugă sau scoate valori</span></button>';
+      html += "</div>";
+      html += '<button type="button" class="btn btn-subtle" id="btn-open-reset" data-action="open-reset">' + ICONS.reset + "<span>Reia de la zero</span></button>";
+      html += "</div>";
+
+      if (ui.confirmResetOpen) {
+        html += renderResetConfirmBox();
+      }
+    }
+
+    return html;
+  }
+
+  function renderResetArea() {
+    var html = '<div class="step3-footer-nav">';
+    html += "<span></span>";
+    html += '<button type="button" class="btn btn-subtle" data-action="open-reset">' + ICONS.reset + "<span>Reia de la zero</span></button>";
+    html += "</div>";
+    if (ui.confirmResetOpen) {
+      html += renderResetConfirmBox();
+    }
+    return html;
+  }
+
+  function renderResetConfirmBox() {
+    return (
+      '<div class="reset-confirm-bar" role="alertdialog" aria-label="Confirmare reluare de la zero">' +
+        "<p>Sigur vrei să ștergi harta curentă și să reiei selecția de la zero?</p>" +
+        '<div class="reset-confirm-btns">' +
+          '<button type="button" class="btn btn-danger" id="btn-confirm-reset" data-action="confirm-reset">Da, reia de la zero</button>' +
+          '<button type="button" class="btn btn-secondary" data-action="cancel-reset">Păstrează harta</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function autoSizeNoteInputs() {
+    var areas = document.querySelectorAll("textarea.tier1-note-input");
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      ta.style.height = "auto";
+      ta.style.height = Math.max(44, ta.scrollHeight) + "px";
+    }
+  }
+
+  function renderApp(preserveScroll) {
+    syncStorageAlertDom();
+    renderStepper();
+    var main = document.getElementById("app-main");
+    if (isSharedReadonlyMode() || personalState.step === 3) {
+      main.innerHTML = renderStep3();
+      autoSizeNoteInputs();
+    } else if (personalState.step === 2) {
+      main.innerHTML = renderStep2();
+    } else {
+      main.innerHTML = renderStep1();
+    }
+    if (!isSharedReadonlyMode()) {
+      lastRenderedStateJson = JSON.stringify(personalState);
+    }
+    if (!preserveScroll) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  /* Actualizare rapidă a listei la căutare fără a pierde focusul pe input */
+  function updateSearchOnly() {
+    var region = document.getElementById("values-grid-region");
+    if (!region) return;
+    var st = personalState;
+    var allValues = getAllDeckValues(st);
+    var qFolded = foldDiacritics(ui.searchQuery.trim());
+    var filtered = allValues.filter(function (v) {
+      if (ui.filterMode === "selected" && !st.selected[v.id]) return false;
+      if (!qFolded) return true;
+      return foldDiacritics(v.title).indexOf(qFolded) !== -1 || foldDiacritics(v.desc).indexOf(qFolded) !== -1;
+    });
+    region.innerHTML = renderValuesGridInner(filtered, st);
+
+    var searchWrap = document.querySelector(".search-wrap");
+    if (searchWrap) {
+      searchWrap.classList.toggle("has-clear", !!ui.searchQuery);
+      var existingClear = searchWrap.querySelector(".search-clear");
+      if (ui.searchQuery && !existingClear) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-clear";
+        btn.setAttribute("data-action", "clear-search");
+        btn.setAttribute("aria-label", "Șterge căutarea");
+        btn.innerHTML = ICONS.close;
+        searchWrap.appendChild(btn);
+      } else if (!ui.searchQuery && existingClear) {
+        existingClear.remove();
+      }
+    }
+  }
+
+  /* Reconciliere DOM completă pe Pasul 1 (inclusiv tranzițiile 0 <-> 1 pentru filtre, reset și îndrumare) fără a pierde focusul din căutare/formular */
+  function tryReconcileStep1InPlace() {
+    var gridRegion = document.getElementById("values-grid-region");
+    if (!gridRegion || personalState.step !== 1 || isSharedReadonlyMode()) return false;
+
+    var st = personalState;
+    var allValues = getAllDeckValues(st);
+    var selCount = getSelectedValues(st).length;
+    if (selCount === 0) {
+      if (ui.filterMode === "selected") ui.filterMode = "all";
+      if (ui.confirmResetOpen) ui.confirmResetOpen = false;
+    }
+
+    var qFolded = foldDiacritics(ui.searchQuery.trim());
+    var filtered = allValues.filter(function (v) {
+      if (ui.filterMode === "selected" && !st.selected[v.id]) return false;
+      if (!qFolded) return true;
+      return foldDiacritics(v.title).indexOf(qFolded) !== -1 || foldDiacritics(v.desc).indexOf(qFolded) !== -1;
+    });
+
+    var existingBtns = gridRegion.querySelectorAll("button.val-tile[data-id]");
+    var sameIds = existingBtns.length === filtered.length && filtered.length > 0;
+    if (sameIds) {
+      for (var i = 0; i < filtered.length; i++) {
+        if (existingBtns[i].getAttribute("data-id") !== filtered[i].id) {
+          sameIds = false;
+          break;
+        }
+      }
+    }
+
+    if (sameIds) {
+      for (var j = 0; j < filtered.length; j++) {
+        var val = filtered[j];
+        var btn = existingBtns[j];
+        var isSel = !!st.selected[val.id];
+        btn.classList.toggle("is-selected", isSel);
+        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+        var headEl = btn.querySelector(".val-head");
+        if (headEl) {
+          var oldBadges = headEl.querySelector(".val-badges");
+          var tier = st.tiers[val.id];
+          if (val.custom || (isSel && tier)) {
+            var bHtml = "";
+            if (val.custom) bHtml += '<span class="mini-tag">proprie</span>';
+            if (isSel && tier) bHtml += '<span class="mini-tag tier-tag">T' + tier + "</span>";
+            if (oldBadges) {
+              oldBadges.innerHTML = bHtml;
+            } else {
+              var spanB = document.createElement("span");
+              spanB.className = "val-badges";
+              spanB.innerHTML = bHtml;
+              headEl.appendChild(spanB);
+            }
+          } else if (oldBadges) {
+            oldBadges.remove();
+          }
+        }
+      }
+    } else {
+      gridRegion.innerHTML = renderValuesGridInner(filtered, st);
+    }
+
+    /* Actualizare completă bară filtre („Toate” / „Alese”) inclusiv la tranzițiile 0 <-> 1 */
+    var toolbarActions = document.querySelector(".toolbar-actions");
+    if (toolbarActions) {
+      var existingFilterGroup = toolbarActions.querySelector(".filter-group");
+      if (selCount > 0) {
+        if (existingFilterGroup) {
+          var pills = existingFilterGroup.querySelectorAll('.filter-pill[data-action="set-filter"]');
+          if (pills.length === 2) {
+            pills[0].textContent = "Toate (" + allValues.length + ")";
+            pills[0].classList.toggle("is-active", ui.filterMode === "all");
+            pills[1].textContent = "Alese (" + selCount + ")";
+            pills[1].classList.toggle("is-active", ui.filterMode === "selected");
+          } else {
+            existingFilterGroup.outerHTML = renderStep1FilterGroupHtml(allValues.length, selCount);
+          }
+        } else {
+          toolbarActions.insertAdjacentHTML("beforeend", renderStep1FilterGroupHtml(allValues.length, selCount));
+        }
+      } else if (existingFilterGroup) {
+        existingFilterGroup.remove();
+      }
+    }
+
+    /* Actualizare completă zonă „Reia de la zero” inclusiv la tranzițiile 0 <-> 1 */
+    var resetRegion = document.getElementById("step1-reset-region");
+    if (resetRegion) {
+      var hasResetBtn = !!resetRegion.querySelector('[data-action="open-reset"]');
+      var hasConfirmBar = !!resetRegion.querySelector(".reset-confirm-bar");
+      if (selCount > 0) {
+        if (!hasResetBtn || hasConfirmBar !== !!ui.confirmResetOpen) {
+          resetRegion.innerHTML = renderResetArea();
+        }
+      } else if (hasResetBtn || resetRegion.innerHTML !== "") {
+        resetRegion.innerHTML = "";
+      }
+    }
+
+    /* Actualizare contor, îndrumare și buton continuare în bara inferioară */
+    var countEl = document.getElementById("step1-selected-count");
+    if (countEl) {
+      countEl.textContent = selCount === 1 ? "1 valoare aleasă" : selCount + " valori alese";
+    }
+    var subTextEl = document.querySelector(".bottom-dock .dock-sub-text");
+    if (subTextEl) {
+      subTextEl.textContent = getStep1GuidanceText(selCount);
+    }
+    var goStep2Btn = document.getElementById("btn-go-step2");
+    if (goStep2Btn) {
+      goStep2Btn.disabled = selCount === 0;
+    }
+
+    syncStorageAlertDom();
+    renderStepper();
+    lastRenderedStateJson = JSON.stringify(personalState);
+    return true;
+  }
+
+  function tryReconcileStep3InPlace() {
+    if (isSharedReadonlyMode() || personalState.step !== 3) return false;
+    var tier1Sec = document.querySelector('[data-map-tier="1"]');
+    if (!tier1Sec || document.querySelector(".readonly-banner")) return false;
+
+    for (var t = 1; t <= 5; t++) {
+      var sec = document.querySelector('[data-map-tier="' + t + '"]');
+      if (!sec) return false;
+      var expectedVals = getTierValues(personalState, t);
+      var domItems = sec.querySelectorAll("[data-map-val-id]");
+      if (domItems.length !== expectedVals.length) return false;
+      for (var i = 0; i < expectedVals.length; i++) {
+        if (domItems[i].getAttribute("data-map-val-id") !== expectedVals[i].id) {
+          return false;
+        }
+      }
+    }
+
+    var areas = document.querySelectorAll("textarea.tier1-note-input");
+    for (var k = 0; k < areas.length; k++) {
+      var ta = areas[k];
+      var nId = ta.getAttribute("data-note-id");
+      if (!nId) continue;
+      if (ta === document.activeElement && (pendingNoteWrites[nId] > 0 || ui.storageError)) {
+        continue;
+      }
+      var targetVal = personalState.notes[nId] || "";
+      if (ta.value !== targetVal) {
+        ta.value = targetVal;
+        ta.style.height = "auto";
+        ta.style.height = Math.max(44, ta.scrollHeight) + "px";
+      }
+    }
+    syncStorageAlertDom();
+    renderStepper();
+    lastRenderedStateJson = JSON.stringify(personalState);
+    return true;
+  }
+
+  function reconcileDomFromPersonalState() {
+    if (isSharedReadonlyMode()) {
+      renderApp(true);
+      return;
+    }
+    if (JSON.stringify(personalState) === lastRenderedStateJson) {
+      syncStorageAlertDom();
+      return;
+    }
+    if (tryReconcileStep3InPlace()) return;
+    if (tryReconcileStep1InPlace()) return;
+
+    var activeEl = document.activeElement;
+    if (activeEl && (activeEl.tagName === "TEXTAREA" || activeEl.tagName === "INPUT") && Date.now() < activeInputFocusGuardUntil) {
+      deferredSyncRender = true;
+      setTimeout(scheduleOrRunDomReconcile, 80);
+      return;
+    }
+    renderApp(true);
+  }
+
+  function scheduleOrRunDomReconcile() {
+    if (Date.now() < activePointerDownUntil) {
+      deferredSyncRender = true;
+      return;
+    }
+    deferredSyncRender = false;
+    reconcileDomFromPersonalState();
+  }
+
+  function handleIncomingCrossTabSync(allowMainSync) {
+    if (pageUnloading || isSharedReadonlyMode()) return;
+    var domIsOnStep2 = !!document.querySelector("[data-tier-section]");
+    var hadOpenTray = !!ui.expandedPlacedId;
+    reloadPersonalStateFromStorage();
+    if (allowMainSync) {
+      syncMainKeyFromGranular();
+    }
+    if (domIsOnStep2 && (personalState.step !== 2 || hadOpenTray)) {
+      if (crossTabStepTimer) clearTimeout(crossTabStepTimer);
+      crossTabStepTimer = setTimeout(function () {
+        crossTabStepTimer = null;
+        if (!pageUnloading && !isSharedReadonlyMode()) {
+          reloadPersonalStateFromStorage();
+          scheduleOrRunDomReconcile();
+        }
+      }, hadOpenTray ? 260 : 70);
+      return;
+    }
+    scheduleOrRunDomReconcile();
+  }
+
+  /* Acțiuni */
+  function handleAddCustomValue() {
+    var titleEl = document.getElementById("custom-val-title");
+    var descEl = document.getElementById("custom-val-desc");
+    var rawTitle = titleEl ? titleEl.value.trim() : ui.customDraftTitle.trim();
+    var rawDesc = descEl ? descEl.value.trim() : ui.customDraftDesc.trim();
+
+    ui.customDraftTitle = rawTitle;
+    ui.customDraftDesc = rawDesc;
+
+    if (!rawTitle) {
+      ui.customFormError = "Scrie numele valorii pe care vrei să o adaugi.";
+      renderApp(true);
+      var focusEl = document.getElementById("custom-val-title");
+      if (focusEl) focusEl.focus();
+      return;
+    }
+
+    var candidateId = generateCustomId(getValueMap(personalState));
+    var payload = {
+      id: candidateId,
+      title: rawTitle.slice(0, 60),
+      desc: rawDesc.slice(0, 90)
+    };
+
+    persistAddCustomValue(payload);
+    ui.customFormOpen = false;
+    ui.customFormError = "";
+    ui.customDraftTitle = "";
+    ui.customDraftDesc = "";
+    ui.searchQuery = "";
+    renderApp(true);
+  }
+
+  function clearUrlHashQuietly() {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  function checkRouteFromHash() {
+    var h = window.location.hash || "";
+    var wasShared = isSharedReadonlyMode();
+    if (h.indexOf(HASH_PREFIX) === 0) {
+      var encoded = h.slice(HASH_PREFIX.length);
+      try {
+        sharedState = decodeHashPayloadToState(encoded);
+        sharedDecodeError = false;
+      } catch (err) {
+        sharedState = null;
+        sharedDecodeError = true;
+      }
+      ui.shareFeedback = "";
+      ui.confirmResetOpen = false;
+    } else {
+      sharedState = null;
+      sharedDecodeError = false;
+      if (wasShared) {
+        reloadPersonalStateFromStorage();
+      }
+    }
+  }
+
+  /* Event Delegation */
+  document.addEventListener("click", function (e) {
+    var target = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!target || target.disabled || !target.isConnected) return;
+
+    var action = target.getAttribute("data-action");
+
+    if (action === "toggle-value") {
+      var id = target.getAttribute("data-id");
+      var vm = getValueMap(personalState);
+      if (!vm[id]) return;
+      var shouldSelect = !personalState.selected[id];
+      if (shouldSelect) {
+        persistSelectValue(id);
+      } else {
+        persistDeselectValue(id);
+      }
+      if (!tryReconcileStep1InPlace()) {
+        renderApp(true);
+      }
+      return;
+    }
+
+    if (action === "goto-step") {
+      var nextStep = Number(target.getAttribute("data-step"));
+      var selCount = getSelectedValues(personalState).length;
+      if (nextStep === 2 && selCount === 0) return;
+      if (nextStep === 3) {
+        if (selCount === 0 || getUnallocatedValues(personalState).length > 0) return;
+      }
+      if (crossTabStepTimer) {
+        clearTimeout(crossTabStepTimer);
+        crossTabStepTimer = null;
+      }
+      ui.expandedPlacedId = null;
+      ui.confirmResetOpen = false;
+      ui.shareFeedback = "";
+      persistGotoStep(nextStep);
+      renderApp(false);
+      return;
+    }
+
+    if (action === "clear-search") {
+      ui.searchQuery = "";
+      renderApp(true);
+      var sInput = document.getElementById("value-search-input");
+      if (sInput) sInput.focus();
+      return;
+    }
+
+    if (action === "set-filter") {
+      ui.filterMode = target.getAttribute("data-filter") === "selected" ? "selected" : "all";
+      renderApp(true);
+      return;
+    }
+
+    if (action === "toggle-custom-form") {
+      ui.customFormOpen = !ui.customFormOpen;
+      ui.customFormError = "";
+      renderApp(true);
+      if (ui.customFormOpen) {
+        var cTitle = document.getElementById("custom-val-title");
+        if (cTitle) cTitle.focus();
+      }
+      return;
+    }
+
+    if (action === "close-custom-form") {
+      ui.customFormOpen = false;
+      ui.customFormError = "";
+      renderApp(true);
+      return;
+    }
+
+    if (action === "prefill-custom-from-search") {
+      ui.customDraftTitle = ui.searchQuery.trim().slice(0, 60);
+      ui.customDraftDesc = "";
+      ui.customFormOpen = true;
+      ui.customFormError = "";
+      renderApp(true);
+      var prefillEl = document.getElementById("custom-val-title");
+      if (prefillEl) prefillEl.focus();
+      return;
+    }
+
+    if (action === "set-tier") {
+      var valId = target.getAttribute("data-id");
+      var tierNum = Number(target.getAttribute("data-tier"));
+      if (personalState.selected[valId] && tierNum >= 1 && tierNum <= 5) {
+        if (crossTabStepTimer) {
+          clearTimeout(crossTabStepTimer);
+          crossTabStepTimer = null;
+        }
+        ui.expandedPlacedId = null;
+        persistSetTier(valId, tierNum);
+        renderApp(true);
+      }
+      return;
+    }
+
+    if (action === "toggle-placed-item") {
+      var pId = target.getAttribute("data-id");
+      ui.expandedPlacedId = ui.expandedPlacedId === pId ? null : pId;
+      renderApp(true);
+      return;
+    }
+
+    if (action === "remove-value") {
+      var remId = target.getAttribute("data-id");
+      if (ui.expandedPlacedId === remId) ui.expandedPlacedId = null;
+      persistDeselectValue(remId);
+      renderApp(true);
+      return;
+    }
+
+    if (action === "assign-remaining-tier5") {
+      persistAssignRemainingToTier5(false);
+      renderApp(true);
+      return;
+    }
+
+    if (action === "assign-tier5-and-step3") {
+      if (crossTabStepTimer) {
+        clearTimeout(crossTabStepTimer);
+        crossTabStepTimer = null;
+      }
+      ui.expandedPlacedId = null;
+      ui.confirmResetOpen = false;
+      ui.shareFeedback = "";
+      persistAssignRemainingToTier5(true);
+      renderApp(false);
+      return;
+    }
+
+    if (action === "share-map") {
+      var textToShare = formatPlainTextMap(getActiveState());
+      if (navigator.share && typeof navigator.share === "function") {
+        navigator.share({
+          title: "Harta valorilor mele",
+          text: textToShare
+        }).then(function () {
+          setShareFeedback("Harta a fost trimisă.", false);
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyToClipboard(textToShare).then(function () {
+            setShareFeedback("Textul hărții a fost copiat în clipboard — îl poți lipi în WhatsApp, Mesaje sau Notes.", false);
+          }).catch(function () {
+            setShareFeedback("Nu s-a putut copia automat textul.", true);
+          });
+        });
+      } else {
+        copyToClipboard(textToShare).then(function () {
+          setShareFeedback("Textul hărții a fost copiat în clipboard — îl poți lipi în WhatsApp, Mesaje sau Notes.", false);
+        }).catch(function () {
+          setShareFeedback("Nu s-a putut copia automat textul.", true);
+        });
+      }
+      return;
+    }
+
+    if (action === "copy-text") {
+      var formatted = formatPlainTextMap(getActiveState());
+      copyToClipboard(formatted).then(function () {
+        setShareFeedback("Harta a fost copiată ca text.", false);
+      }).catch(function () {
+        setShareFeedback("Nu s-a putut copia textul în clipboard.", true);
+      });
+      return;
+    }
+
+    if (action === "save-png") {
+      downloadMapPng();
+      return;
+    }
+
+    if (action === "copy-link") {
+      var shareUrl = buildShareUrl(getActiveState());
+      copyToClipboard(shareUrl).then(function () {
+        setShareFeedback("Linkul hărții a fost copiat în clipboard.", false);
+      }).catch(function () {
+        setShareFeedback("Nu s-a putut copia linkul în clipboard.", true);
+      });
+      return;
+    }
+
+    if (action === "edit-shared-map") {
+      if (sharedState) {
+        var imported = JSON.parse(JSON.stringify(sharedState));
+        imported.step = 2;
+        sharedState = null;
+        sharedDecodeError = false;
+        ui.shareFeedback = "";
+        clearUrlHashQuietly();
+        commitFullReplacement(imported);
+        renderApp(false);
+      }
+      return;
+    }
+
+    if (action === "start-fresh-from-shared") {
+      sharedState = null;
+      sharedDecodeError = false;
+      ui.searchQuery = "";
+      ui.filterMode = "all";
+      ui.shareFeedback = "";
+      ui.confirmResetOpen = false;
+      clearUrlHashQuietly();
+      commitFullReplacement(null);
+      renderApp(false);
+      return;
+    }
+
+    if (action === "return-personal-map") {
+      sharedState = null;
+      sharedDecodeError = false;
+      ui.shareFeedback = "";
+      clearUrlHashQuietly();
+      reloadPersonalStateFromStorage();
+      renderApp(false);
+      return;
+    }
+
+    if (action === "open-reset") {
+      ui.confirmResetOpen = true;
+      renderApp(true);
+      return;
+    }
+
+    if (action === "cancel-reset") {
+      ui.confirmResetOpen = false;
+      renderApp(true);
+      return;
+    }
+
+    if (action === "confirm-reset") {
+      ui.searchQuery = "";
+      ui.filterMode = "all";
+      ui.customFormOpen = false;
+      ui.expandedPlacedId = null;
+      ui.confirmResetOpen = false;
+      ui.shareFeedback = "";
+      commitFullReplacement(null);
+      renderApp(false);
+      return;
+    }
+  });
+
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "custom-value-form") {
+      e.preventDefault();
+      handleAddCustomValue();
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el) return;
+
+    if (el.id === "value-search-input") {
+      ui.searchQuery = el.value;
+      updateSearchOnly();
+      return;
+    }
+
+    if (el.id === "custom-val-title") {
+      ui.customDraftTitle = el.value;
+      return;
+    }
+
+    if (el.id === "custom-val-desc") {
+      ui.customDraftDesc = el.value;
+      return;
+    }
+
+    if (el.hasAttribute("data-note-id") && !isSharedReadonlyMode()) {
+      var noteId = el.getAttribute("data-note-id");
+      var cleanLine = el.value.replace(/[\r\n]+/g, " ").slice(0, 140);
+      if (cleanLine !== el.value) {
+        el.value = cleanLine;
+      }
+      el.style.height = "auto";
+      el.style.height = Math.max(44, el.scrollHeight) + "px";
+
+      persistSetNote(noteId, cleanLine);
+      lastRenderedStateJson = JSON.stringify(personalState);
+    }
+  });
+
+  /* Protecție gest activ pentru ca o sincronizare din altă filă să nu detașeze butonul/câmpul în mijlocul unui tap sau fill */
+  document.addEventListener("pointerdown", function () {
+    activePointerDownUntil = Date.now() + 450;
+  }, true);
+  document.addEventListener("touchstart", function () {
+    activePointerDownUntil = Date.now() + 450;
+  }, true);
+  function releasePointerGuardAfterGesture() {
+    activePointerDownUntil = Date.now() + 55;
+    setTimeout(function () {
+      if (deferredSyncRender && Date.now() >= activePointerDownUntil) {
+        scheduleOrRunDomReconcile();
+      }
+    }, 60);
+  }
+  document.addEventListener("pointerup", releasePointerGuardAfterGesture, true);
+  document.addEventListener("touchend", releasePointerGuardAfterGesture, true);
+  document.addEventListener("pointercancel", function () {
+    activePointerDownUntil = 0;
+    if (deferredSyncRender) {
+      scheduleOrRunDomReconcile();
+    }
+  }, true);
+  document.addEventListener("click", function () {
+    activePointerDownUntil = 0;
+  }, true);
+  document.addEventListener("focusin", function (e) {
+    if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) {
+      activeInputFocusGuardUntil = Date.now() + 140;
+    }
+  }, true);
+
+  window.addEventListener("storage", function (e) {
+    if (pageUnloading || isSharedReadonlyMode()) return;
+    if (e && e.key !== null && e.key !== LS_KEY && String(e.key).indexOf(GRANULAR_PREFIX) !== 0) return;
+
+    if (!e || e.key === null) {
+      resetGeneration++;
+      if (postWriteConvergeTimer) {
+        clearTimeout(postWriteConvergeTimer);
+        postWriteConvergeTimer = null;
+      }
+      reloadPersonalStateFromStorage();
+      scheduleOrRunDomReconcile();
+      return;
+    }
+
+    if (e.key === LS_KEY) {
+      var hasHvEp = false;
+      if (typeof e.newValue === "string" && e.newValue) {
+        try {
+          var pe = JSON.parse(e.newValue);
+          hasHvEp = !!(pe && typeof pe._hvEpoch === "string" && pe._hvEpoch);
+        } catch (err) {}
+      }
+      if (!hasHvEp) {
+        resetGeneration++;
+        if (postWriteConvergeTimer) {
+          clearTimeout(postWriteConvergeTimer);
+          postWriteConvergeTimer = null;
+        }
+        if (e.newValue) {
+          reconcileBootStorage();
+        }
+      }
+    }
+
+    var isGranularAdditionOrUpdate = String(e.key).indexOf(GRANULAR_PREFIX) === 0 && e.newValue !== null;
+    handleIncomingCrossTabSync(isGranularAdditionOrUpdate);
+  });
+
+  function handlePageTeardown() {
+    pageUnloading = true;
+    if (postWriteConvergeTimer) {
+      clearTimeout(postWriteConvergeTimer);
+      postWriteConvergeTimer = null;
+    }
+    if (crossTabStepTimer) {
+      clearTimeout(crossTabStepTimer);
+      crossTabStepTimer = null;
+    }
+    if (pageLockAbort) {
+      try { pageLockAbort.abort(); } catch (err) {}
+    }
+    if (syncChannel) {
+      try { syncChannel.close(); } catch (err) {}
+      syncChannel = null;
+    }
+  }
+  window.addEventListener("beforeunload", handlePageTeardown);
+  window.addEventListener("pagehide", handlePageTeardown);
+
+  if (syncChannel) {
+    syncChannel.addEventListener("message", function (e) {
+      if (pageUnloading || isSharedReadonlyMode()) return;
+      if (e && e.data && e.data.sender === tabInstanceId) return;
+      var isReset = !!(e && e.data && e.data.reset);
+      if (isReset) {
+        resetGeneration++;
+        if (postWriteConvergeTimer) {
+          clearTimeout(postWriteConvergeTimer);
+          postWriteConvergeTimer = null;
+        }
+      }
+      handleIncomingCrossTabSync(!isReset);
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    checkRouteFromHash();
+    renderApp(false);
+  });
+
+  /* Inițializare: verifică ruta #harta=... înainte de orice atingere a localStorage (0 scrieri în mod citire), apoi încarcă starea personală */
+  checkRouteFromHash();
+  if (!isSharedReadonlyMode()) {
+    reconcileBootStorage();
+  }
+  personalState = loadPersonalState();
+  renderApp(false);
+})();
+</script>
+</body>
+</html>
