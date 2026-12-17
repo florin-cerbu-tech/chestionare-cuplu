@@ -257,9 +257,11 @@
     }
   }
 
-  .step-tab:hover:not(:disabled):not(.is-active) {
-    color: var(--ink);
-    background: rgba(252, 251, 248, 0.55);
+  @media (hover: hover) {
+    .step-tab:hover:not(:disabled):not(.is-active) {
+      color: var(--ink);
+      background: rgba(252, 251, 248, 0.55);
+    }
   }
 
   .step-tab.is-active {
@@ -351,9 +353,11 @@
     border: 1px solid var(--accent);
   }
 
-  .btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
   }
 
   .btn-secondary {
@@ -362,9 +366,11 @@
     border: 1px solid var(--border-strong);
   }
 
-  .btn-secondary:hover:not(:disabled) {
-    background: var(--bg-recessed);
-    border-color: var(--ink-muted);
+  @media (hover: hover) {
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-recessed);
+      border-color: var(--ink-muted);
+    }
   }
 
   .btn-subtle {
@@ -373,10 +379,12 @@
     border: 1px solid var(--border);
   }
 
-  .btn-subtle:hover:not(:disabled) {
-    color: var(--ink);
-    background: var(--surface);
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    .btn-subtle:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
   }
 
   .btn-danger {
@@ -385,8 +393,10 @@
     border: 1px solid var(--danger-border);
   }
 
-  .btn-danger:hover:not(:disabled) {
-    background: #F2DCD7;
+  @media (hover: hover) {
+    .btn-danger:hover:not(:disabled) {
+      background: #F2DCD7;
+    }
   }
 
   .icon {
@@ -458,9 +468,11 @@
     color: var(--ink-muted);
   }
 
-  .search-clear:hover {
-    color: var(--ink);
-    background: var(--bg-recessed);
+  @media (hover: hover) {
+    .search-clear:hover {
+      color: var(--ink);
+      background: var(--bg-recessed);
+    }
   }
 
   .toolbar-actions {
@@ -580,9 +592,11 @@
     transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
   }
 
-  .val-tile:hover {
-    border-color: var(--accent-border);
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    .val-tile:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+    }
   }
 
   .val-tile.is-selected {
@@ -895,10 +909,12 @@
     transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
   }
 
-  .tier-digit-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
+  @media (hover: hover) {
+    .tier-digit-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
   }
 
   .tier-digit-btn.is-current {
@@ -920,10 +936,12 @@
     flex-shrink: 0;
   }
 
-  .remove-icon-btn:hover {
-    color: var(--danger);
-    border-color: var(--danger-border);
-    background: var(--danger-soft);
+  @media (hover: hover) {
+    .remove-icon-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
   }
 
   .all-placed-banner {
@@ -1072,8 +1090,10 @@
     border-color: #A8C0B3;
   }
 
-  .placed-chip:hover {
-    border-color: var(--accent);
+  @media (hover: hover) {
+    .placed-chip:hover {
+      border-color: var(--accent);
+    }
   }
 
   .placed-item-wrap.is-open .placed-chip {
